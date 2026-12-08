@@ -15,6 +15,7 @@ import { ProgressBar } from '../../ui/ProgressBar';
 import { Prompts } from '../../ui/Prompts';
 import { TitleScreen } from '../../ui/TitleScreen';
 import { UiConfig } from './config';
+import { isTouchDevice, TouchControls } from '../../ui/TouchControls';
 
 /** URL params that mean "a test or isolation run needs the game live immediately". */
 const NO_TITLE_PARAMS = ['notitle', 'systems', 'autotest', 'actions'];
@@ -115,6 +116,11 @@ export class UiSystem implements GameSystem, IUiPeer {
       };
       this.components.push(this.minimap, this.fullMap);
       this.root.append(this.minimap.el, this.fullMap.el);
+    }
+    if (isTouchDevice()) {
+      // Above the HUD overlays (cards cover the screen), below the pause menu and title.
+      this.root.classList.add('touch');
+      this.root.append(new TouchControls(game.input).el);
     }
     this.root.append(this.pauseMenu.el, this.title.el);
 

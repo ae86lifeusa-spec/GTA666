@@ -1,0 +1,71 @@
+/* On-screen touch controls (phones, tablets). Mirrors the PlayStation layout. */
+.touch-controls {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 5; /* above cards (4), below the pause menu (6) and title (7) */
+}
+.touch-look { position: absolute; inset: 0; }
+.touch-stick {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  opacity: 0.5;
+}
+.touch-stick.active { opacity: 1; bottom: auto; }
+.touch-knob {
+  position: absolute;
+  left: 32px;
+  top: 32px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+.touch-pad {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 230px;
+  height: 230px;
+  top: auto;
+}
+.touch-btn {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px/1 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.touch-btn.down { background: rgba(255, 255, 255, 0.35); }
+.touch-cross { right: 84px; bottom: 0; color: #7fb2ff; }
+.touch-square { right: 168px; bottom: 84px; color: #ff8fd0; }
+.touch-triangle { right: 84px; bottom: 168px; color: #7fffc0; }
+.touch-jump { right: 0; bottom: 84px; font-size: 12px; }
+.touch-aim { right: 168px; bottom: 168px; font-size: 12px; }
+.touch-power { right: 168px; bottom: 0; font-size: 11px; color: #ffd23f; }
+.touch-small { width: 44px; height: 44px; font-size: 12px; }
+.touch-map { position: fixed; right: 80px; top: 16px; }
+.touch-pause { position: fixed; right: 20px; top: 16px; }
+.touch-weapon { position: absolute; right: 270px; bottom: 24px; font-size: 12px; }
+
+/* Touch layout: small minimap in the top-left corner, HUD clear of the buttons. */
+.ui-root.touch .minimap { top: 12px; bottom: auto; left: 12px; transform: scale(0.55); transform-origin: top left; }
+.ui-root.touch .touch-map { left: 12px; right: auto; top: auto; bottom: auto; top: 170px; }
+.ui-root.touch .touch-pause { left: 64px; right: auto; top: 170px; }
+.ui-root.touch .hud { transform: scale(0.8); transform-origin: top right; }
+.ui-root.touch .touch-pad { bottom: 16px; }
+.touch-jump { right: 0; bottom: 84px; }
