@@ -35,6 +35,8 @@ export class Input {
   private readonly pad: PadFrame = { codes: new Set(), moveX: 0, moveY: 0, lookX: 0, lookY: 0, l2: 0, r2: 0 };
   private readonly padPrev = new Set<string>();
   private lastPollMs = performance.now();
+  /** On-screen touch controls (phones, tablets): held codes and the virtual stick. */
+  readonly touch = { codes: new Set<string>(), moveX: 0, moveY: 0 };
   /** Set by the game loop each frame: R2/L2 drive throttle/brake while riding. */
   mounted = false;
 
@@ -252,6 +254,15 @@ export class Input {
     const dt = Math.min(0.1, Math.max(0, (now - this.lastPollMs) / 1000));
     this.lastPollMs = now;
     this.gamepad.read(now, dt, this.mounted, this.pad);
+    for (const code of this.touch.codes) this.pad.codes.add(code);
+    if (this.pad.moveX === 0 && this.pad.moveY === 0 && (this.touch.moveX !== 0 || this.touch.moveY !== 0)) {
+      this.pad.moveX = this.touch.moveX;
+      this.pad.moveY = this.touch.moveY;
+      if (this.touch.moveY > 0.5) this.pad.codes.add('KeyW');
+      if (this.touch.moveY < -0.5) this.pad.codes.add('KeyS');
+      if (this.touch.moveX > 0.5) this.pad.codes.add('KeyD');
+      if (this.touch.moveX < -0.5) this.pad.codes.add('KeyA');
+    }
     if (!this.enabled) this.pad.codes.clear();
     for (const code of this.pad.codes) if (!this.padPrev.has(code) && !this.down.has(code)) this.pressedThisFrame.add(code);
     for (const code of this.padPrev) if (!this.pad.codes.has(code) && !this.down.has(code)) this.releasedThisFrame.add(code);
