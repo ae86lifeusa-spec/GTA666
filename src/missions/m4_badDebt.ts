@@ -9,7 +9,7 @@ import type { MissionDef } from './types';
 
 const story = STORY_BY_ID.get('m4')!;
 const DEBTOR_AREA = { x: -362, y: 0, z: 136 };
-/** Where the getaway sedan tries to reach (Port Gellhorn 24/7): long enough for a real chase. */
+/** Where the getaway sedan tries to reach (Goshen 24/7): long enough for a real chase. */
 const FLEE_TO = { x: -600, y: 0, z: -520 };
 const REWARD_INTIMIDATED = 800;
 const REWARD_KILLED = 1200;
@@ -39,7 +39,7 @@ export const m4: MissionDef = {
         debtor = spawnPed(ctx, 'business', spot, { brain: new DebtorBrain(() => sedan, route) });
       }),
       custom({
-        text: 'Find the ~y~debtor~y~ in Little Habana',
+        text: 'Find the ~y~debtor~y~ in the Lower City',
         target: () => debtor?.position ?? null,
         update(ctx) {
           const p = playerPos(ctx);

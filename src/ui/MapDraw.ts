@@ -176,7 +176,7 @@ export function drawDot(ctx: CanvasRenderingContext2D, x: number, y: number, r: 
   ctx.fill();
 }
 
-/** GTA-style waypoint: a filled pin whose tip sits on the target. */
+/** classic open-world waypoint: a filled pin whose tip sits on the target. */
 function drawPin(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, color: string): void {
   const r = size * 0.42;
   const top = y - size * 0.95;
@@ -224,7 +224,7 @@ export class UnitDots {
   constructor(private readonly game: Game) {}
 
   /**
-   * Vehicles show as white dots only while wanted (GTA V behaviour); cops are blue,
+   * Vehicles show as white dots only while wanted ; cops are blue,
    * red once the police have eyes on the player.
    */
   draw(ctx: CanvasRenderingContext2D, view: MapView, radius: number, dotRadius: number, max: number): void {

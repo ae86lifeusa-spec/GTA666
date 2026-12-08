@@ -62,7 +62,7 @@ export interface GameState {
   route: V3[];
   interior: string | null;
   chips: number;
-  activeCharacter: 'lucia' | 'jason';
+  activeCharacter: 'delilah' | 'samson';
   abilityCharge: number;
   stats: Record<string, number>;
 }
@@ -87,7 +87,7 @@ export function createGameState(): GameState {
     route: [],
     interior: null,
     chips: 0,
-    activeCharacter: 'lucia',
+    activeCharacter: 'delilah',
     abilityCharge: 1,
     stats: {},
   };

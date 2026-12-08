@@ -125,7 +125,7 @@ export function withCompanion(): Objective {
   return action((c) => {
     const comp = companionOf(c.game);
     if (!comp) return;
-    const other = c.game.characters?.active === 'jason' ? 'lucia' : 'jason';
+    const other = c.game.characters?.active === 'samson' ? 'delilah' : 'samson';
     comp.summon(other);
     c.onCleanup(() => comp.dismiss());
   });

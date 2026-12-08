@@ -33,10 +33,10 @@ export const m7: MissionDef = {
         });
         c.onCleanup(() => off?.());
       }),
-      goto(start, 6, 'Get to ~y~Downtown~y~'),
-      reachWanted(TARGET_LEVEL, 'Raise hell until you hit ~y~4 stars~y~ — shoot, steal, crash'),
+      goto(start, 6, 'Get to ~y~Jerusalem~y~'),
+      reachWanted(TARGET_LEVEL, 'Raise hell until you hit ~y~4 stars~y~ — fight, steal, crash'),
       survive(SURVIVE_SECONDS, 'Stay alive and free for', { showTimer: true }),
-      escapeWanted('Now ~y~lose them~y~ — respray or break line of sight'),
+      escapeWanted('Now ~y~lose them~y~ — visit the cartwright or break line of sight'),
       action((c) => {
         const stars = Math.max(TARGET_LEVEL, peak, c.game.wanted ? 0 : TARGET_LEVEL);
         c.reward = REWARD_PER_STAR * stars;

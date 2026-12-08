@@ -2,7 +2,7 @@ import type { AudioBus } from './api';
 
 /** All audio tunables. Units: seconds, Hz, meters, linear gain 0..1. */
 export const AudioConfig = {
-  storageKey: 'leonida.audio',
+  storageKey: 'godtheftauto.audio',
 
   voices: {
     maxOneShots: 40,
@@ -73,7 +73,7 @@ export const AudioConfig = {
     interior: 'ambient.interior.loop',
     casino: 'casino.ambient.loop',
     /** Districts where the night crickets bed stays silent. */
-    noCricketDistricts: ['downtown', 'viceBeach'] as readonly string[],
+    noCricketDistricts: ['downtown', 'shore'] as readonly string[],
   },
 
   engine: {

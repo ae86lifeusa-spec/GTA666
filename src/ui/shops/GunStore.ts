@@ -28,7 +28,7 @@ export interface PurchaseResult {
 }
 
 /**
- * Bullet Barn shopfront. One row per weapon (buy, or buy ammo once owned) plus
+ * The Smithy shopfront. One row per weapon (buy, or buy ammo once owned) plus
  * armour. Keyboard (arrows/WASD + Enter, Backspace/E/Esc to leave) and mouse.
  */
 export class GunStorePanel {
@@ -48,7 +48,7 @@ export class GunStorePanel {
     this.el = el('div', 'shop-panel');
     const win = el('div', 'shop-window');
     const header = el('div', 'shop-header');
-    header.append(el('div', 'shop-title', 'Bullet Barn'), (this.cashEl = el('div', 'shop-cash')));
+    header.append(el('div', 'shop-title', 'The Smithy'), (this.cashEl = el('div', 'shop-cash')));
     this.list = el('div', 'shop-list');
     const footer = el('div', 'shop-footer');
     this.msgEl = el('div', 'shop-msg');

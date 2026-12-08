@@ -3,7 +3,7 @@ import type { VehicleArchetype } from '../../data/vehicles';
 import { VehicleConfig } from './config';
 
 /**
- * Arcade handling model (the sanctioned fallback from SYSTEM_PROMPT §5): the body is
+ * Arcade handling model (the sanctioned fallback from the Leonida design spec §5): the body is
  * one yaw-locked dynamic rigid body and this function rewrites its velocity in the
  * car's own frame each fixed step. Pure so it can be unit-tested without Rapier.
  */

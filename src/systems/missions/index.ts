@@ -172,7 +172,7 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     this.endRun();
     game.events.emit('mission:failed', { id: run.def.id, reason });
     if (reason === 'wasted' || reason === 'busted') {
-      // Let the WASTED/BUSTED card and the respawn finish before stacking ours on top.
+      // Let the FALLEN/SEIZED card and the respawn finish before stacking ours on top.
       await new Promise<void>((resolve) => {
         const off = game.events.on('player:respawned', () => {
           off();

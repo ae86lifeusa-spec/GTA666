@@ -9,7 +9,7 @@ import type { StaticEntities } from './city/StaticEntities';
 
 const W = Config.world;
 
-/** Swamp pools in Grassrivers (shallow, murky). */
+/** Swamp pools in the Wilderness (shallow, murky). */
 export const SWAMP_POOLS: Rect[] = [
   { x0: -990, z0: -820, x1: -880, z1: -690 },
   { x0: -980, z0: -540, x1: -840, z1: -420 },

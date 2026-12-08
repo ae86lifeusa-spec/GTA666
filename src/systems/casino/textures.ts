@@ -4,7 +4,7 @@ import { WHEEL_ORDER, pocketColor, pocketLabel } from '../../casino/Roulette';
 import type { SlotSymbol } from '../../casino/Slots';
 import { Random } from '../../core/Random';
 
-/** Canvas-generated textures for the Leonida Palms interior. Nothing is downloaded. */
+/** Canvas-generated textures for the the Dice House interior. Nothing is downloaded. */
 
 const FONT = 'Impact, "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 
@@ -344,7 +344,7 @@ export class SlotScreen {
     }
     ctx.fillStyle = '#ffd23f';
     ctx.font = `bold 20px ${FONT}`;
-    ctx.fillText(spinning ? 'GOOD LUCK' : 'LEONIDA PALMS SLOTS', this.w / 2, 14);
+    ctx.fillText(spinning ? 'GOOD LUCK' : 'DICE HOUSE SLOTS', this.w / 2, 14);
     ctx.fillStyle = '#35e6ff';
     ctx.font = `16px ${FONT}`;
     ctx.fillText('JACKPOT 500x  -  BET 10 / 50 / 100', this.w / 2, this.h - 14);

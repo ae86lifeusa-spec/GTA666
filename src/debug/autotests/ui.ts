@@ -173,8 +173,8 @@ export default async function ui(game: Game): Promise<void> {
     const uiSys = game.ui;
     assert(uiSys, 'ui peer missing');
     const done = uiSys.dialogue.show([
-      { speaker: 'Lucia', text: 'Line one', seconds: 30 },
-      { speaker: 'Jason', text: 'Line two', seconds: 30 },
+      { speaker: 'Delilah', text: 'Line one', seconds: 30 },
+      { speaker: 'Samson', text: 'Line two', seconds: 30 },
     ]);
     await waitFrames(game, 2);
     assert(uiSys.dialogue.active, 'dialogue not active');

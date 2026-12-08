@@ -1,6 +1,6 @@
 import type { CharacterId } from '../../core/peers';
 
-/** Dual-protagonist tunables (SYSTEM_PROMPT §15). */
+/** Dual-protagonist tunables (the Leonida design spec §15). */
 export const CharactersConfig = {
   wheel: {
     key: 'KeyQ',
@@ -25,19 +25,19 @@ export const CharactersConfig = {
     /** Real-time seconds the slow-mo lasts. */
     seconds: 4,
     rechargeSeconds: 60,
-    /** Jason: peds this close get a head marker. */
+    /** Samson: peds this close get a head marker. */
     markerRange: 40,
     maxMarkers: 20,
-    /** Lucia: damage multiplier until her next shot lands. */
-    luciaDamage: 2,
+    /** Delilah: damage multiplier until her next shot lands. */
+    delilahDamage: 2,
     headHeight: 1.7,
   },
   stats: {
-    lucia: { sprintMultiplier: 1.08, recoilMultiplier: 1, damageMultiplier: 1 },
-    jason: { sprintMultiplier: 1, recoilMultiplier: 0.8, damageMultiplier: 1 },
+    delilah: { sprintMultiplier: 1.08, recoilMultiplier: 1, damageMultiplier: 1 },
+    samson: { sprintMultiplier: 1, recoilMultiplier: 0.8, damageMultiplier: 1 },
   } satisfies Record<CharacterId, { sprintMultiplier: number; recoilMultiplier: number; damageMultiplier: number }>,
-  names: { lucia: 'Lucia', jason: 'Jason' } satisfies Record<CharacterId, string>,
-  traits: { lucia: 'Faster · Focus: 2x damage', jason: 'Steadier aim · Focus: marks heads' } satisfies Record<CharacterId, string>,
+  names: { delilah: 'Delilah', samson: 'Samson' } satisfies Record<CharacterId, string>,
+  traits: { delilah: 'Faster · Focus: 2x damage', samson: 'Steadier aim · Focus: marks heads' } satisfies Record<CharacterId, string>,
 } as const;
 
-export const CHARACTER_IDS: readonly CharacterId[] = ['lucia', 'jason'];
+export const CHARACTER_IDS: readonly CharacterId[] = ['delilah', 'samson'];

@@ -35,9 +35,9 @@ export default async function robbery(game: Game): Promise<void> {
   let clerk: IPed | null = null;
 
   await suite.check('enter-24-7', async () => {
-    await waitFor(() => game.interiors?.has('store_habana') ?? false, 5000, 'store interiors registered');
-    await game.debug.run('interiors.enter', 'store_habana');
-    await waitFor(() => game.state.interior === 'store_habana', 6000, 'interior:entered store_habana');
+    await waitFor(() => game.interiors?.has('store_lowercity') ?? false, 5000, 'store interiors registered');
+    await game.debug.run('interiors.enter', 'store_lowercity');
+    await waitFor(() => game.state.interior === 'store_lowercity', 6000, 'interior:entered store_lowercity');
     await waitFrames(game, 3);
     const found: IPed[] = [];
     peds.query(game.player.position, 25, found, (p) => p.typeId === 'clerk');
@@ -59,7 +59,7 @@ export default async function robbery(game: Game): Promise<void> {
       game.events.emit('weapon:aimedAt', { target: clerk, seconds });
       await waitFrames(game, 1);
     }
-    assert(robberyStatus().active === 'store_habana', 'robbery.activeStore should be store_habana');
+    assert(robberyStatus().active === 'store_lowercity', 'robbery.activeStore should be store_lowercity');
     assert(clerk.handsUp, 'clerk should have his hands up');
   });
 
@@ -85,7 +85,7 @@ export default async function robbery(game: Game): Promise<void> {
     if (game.systems.has('pickups')) {
       assert((game.debug.run('pickups.count') as number) === pickupsBefore + 1, 'no cash pickup spawned on the register');
     }
-    assert(game.shops?.isStoreClosed('store_habana'), 'store should be closed after the robbery');
+    assert(game.shops?.isStoreClosed('store_lowercity'), 'store should be closed after the robbery');
   });
 
   await suite.check('exit-reports-crime', async () => {
@@ -98,14 +98,14 @@ export default async function robbery(game: Game): Promise<void> {
   });
 
   await suite.check('closed-store-refuses-entry', async () => {
-    const ok = (await game.debug.run('interiors.enter', 'store_habana')) as boolean;
+    const ok = (await game.debug.run('interiors.enter', 'store_lowercity')) as boolean;
     // The framework itself still lets debug `enter` through; the closed gate lives in the door prompt.
     if (ok) {
       await game.debug.run('interiors.exit');
       await waitFor(() => game.state.interior === null, 6000, 'interior:exited');
     }
-    assert(game.shops?.isStoreClosed('store_habana'), 'store_habana should stay closed for the day');
-    game.debug.run('shops.reopen', 'store_habana');
+    assert(game.shops?.isStoreClosed('store_lowercity'), 'store_lowercity should stay closed for the day');
+    game.debug.run('shops.reopen', 'store_lowercity');
   });
 
   await suite.check('chop-shop-sells-sports', async () => {

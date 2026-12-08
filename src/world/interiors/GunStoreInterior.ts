@@ -33,7 +33,7 @@ const WEAPON_SHAPES: Record<'pistol' | 'smg' | 'shotgun' | 'rifle' | 'sniper', A
 };
 
 /**
- * Bullet Barn: a long counter with the clerk, wall racks of weapon silhouettes
+ * The Smithy: a long counter with the clerk, wall racks of weapon silhouettes
  * behind him, ammo crates and an armour mannequin on the side wall.
  */
 export function createGunStoreInterior(store: StoreDef, slot: number): StoreInterior {

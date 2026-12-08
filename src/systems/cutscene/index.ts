@@ -190,7 +190,7 @@ export class CutsceneSystem implements GameSystem {
         id: 'demo',
         steps: [
           { orbit: { center, seconds: 3 } },
-          { dialogue: [{ speaker: 'Lucia', text: 'Cutscene demo.' }] },
+          { dialogue: [{ speaker: 'Delilah', text: 'Cutscene demo.' }] },
           { camera: { pos: { x: p.x + 4, y: p.y + 2, z: p.z + 4 }, lookAt: center, seconds: 1.5 } },
         ],
       });

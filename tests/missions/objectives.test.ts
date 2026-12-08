@@ -213,7 +213,7 @@ describe('peer-backed objectives degrade gracefully', () => {
     fake.events.emit('casino:lost', { game: 'blackjack', amount: 500 });
     tick(r);
     expect(r.status).toBe('running');
-    expect(r.text).toContain('$1,000 / $2,000');
+    expect(r.text).toContain('₪1,000 / ₪2,000');
     fake.events.emit('casino:won', { game: 'blackjack', amount: 1000 });
     tick(r);
     expect(r.status).toBe('passed');

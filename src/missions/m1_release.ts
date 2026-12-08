@@ -8,7 +8,7 @@ import type { MissionDef } from './types';
 
 const story = STORY_BY_ID.get('m1')!;
 
-/** 1 — Release: Lucia walks out of Leonida Penitentiary; Jason drives her to the safehouse. */
+/** 1 — Release: Delilah walks out of Pharaoh's Prison; Samson drives her to the safehouse. */
 export const m1: MissionDef = {
   id: story.id,
   name: story.name,
@@ -25,13 +25,13 @@ export const m1: MissionDef = {
       action((ctx) => {
         if (ctx.game.systems.has('player')) ctx.game.player.teleport(forwardOf(gate.pos, gate.heading, 3), gate.heading);
         const spot = parkingNear(ctx.game, forwardOf(gate.pos, gate.heading, 16, 8), 40);
-        // Jason's car stays with the player after the intro, so it is not cleaned up.
+        // Samson's car stays with the player after the intro, so it is not cleaned up.
         car = spawnVehicle(ctx, 'muscle', spot.pos, spot.heading, { color: 0x1f2a44, persistent: true });
       }),
       withCompanion(),
       cutscene(sceneOrbit('m1_gate', forwardOf(gate.pos, gate.heading, 3), dialogue('m1_gate'))),
-      enterVehicle(() => car, "Get in ~y~Jason's car~y~"),
-      goto(safehouse, 7, 'Drive to the ~y~safehouse~y~ in Little Habana', { vehicle: () => car, blip: 'safehouse' }),
+      enterVehicle(() => car, "Get on ~y~Samson's cart~y~"),
+      goto(safehouse, 7, 'Ride to the ~y~hideout~y~ in the Lower City', { vehicle: () => car, blip: 'safehouse' }),
       action((ctx) => {
         if (ctx.game.systems.has('player') && ctx.game.player.isMounted) ctx.game.vehicles?.exitCurrent();
       }),

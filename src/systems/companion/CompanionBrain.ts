@@ -11,7 +11,7 @@ const tmp2 = new Vector3();
 const door = new Vector3();
 
 /**
- * Jason/Lucia as an NPC: shadows the player, rides shotgun, shoots whoever is shooting
+ * Samson/Delilah as an NPC: shadows the player, rides shotgun, shoots whoever is shooting
  * at the player and cannot die (a depleted pool knocks them down for a while instead).
  */
 export class CompanionBrain implements PedBrain {
@@ -191,10 +191,10 @@ export class CompanionBrain implements PedBrain {
   }
 
   private runSpeed(ped: IPed): number {
-    return ped.typeId === 'lucia' || ped.typeId === 'jason' ? 7 : 5.5;
+    return ped.typeId === 'delilah' || ped.typeId === 'samson' ? 7 : 5.5;
   }
 
   private walkSpeed(ped: IPed): number {
-    return ped.typeId === 'lucia' || ped.typeId === 'jason' ? 2.4 : 1.6;
+    return ped.typeId === 'delilah' || ped.typeId === 'samson' ? 2.4 : 1.6;
   }
 }

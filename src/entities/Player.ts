@@ -76,7 +76,7 @@ export class Player implements Entity, IDamageable {
 
   constructor(private readonly game: Game, spawn: V3, heading: number) {
     this.heading = heading;
-    this.rig = buildPed(PED_PALETTES.lucia);
+    this.rig = buildPed(PED_PALETTES.delilah);
     this.object3d = this.rig.root;
     this.object3d.name = 'player';
     game.actorsRoot.add(this.object3d);
@@ -113,7 +113,7 @@ export class Player implements Entity, IDamageable {
     this.prevPos.copy(this.currPos);
     if (this.mounted) return;
     if (!this.isAlive) {
-      // Real time: the WASTED card runs the clock at 0.25x and must line up with the respawn.
+      // Real time: the FALLEN card runs the clock at 0.25x and must line up with the respawn.
       const scale = this.game.time.scale;
       this.deathTimer -= scale > 0 ? dt / scale : dt;
       this.velocity.x = 0;

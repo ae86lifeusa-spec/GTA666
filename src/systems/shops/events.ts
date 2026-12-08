@@ -11,7 +11,7 @@ declare module '../../core/Events' {
     'shops:hostile': { storeId: string; role: 'clerk' | 'guard' };
     'phone:opened': Record<string, never>;
     'phone:closed': Record<string, never>;
-    /** Vice Sprays finished a job. */
+    /** The Cartwright finished a job. */
     'respray:done': { cost: number; cleared: boolean };
   }
 }

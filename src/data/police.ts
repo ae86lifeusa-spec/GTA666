@@ -2,7 +2,7 @@ import type { CrimeType } from '../core/Events';
 import type { WeaponId } from '../core/peers';
 
 /**
- * Wanted / police data (SYSTEM_PROMPT §9, TEAM-PLAN Agent 8 brief). Numbers here are
+ * Wanted / police data (the Leonida design spec §9, TEAM-PLAN Agent 8 brief). Numbers here are
  * game design; runtime tunables (timers, ranges) live in the systems' config.ts files.
  */
 

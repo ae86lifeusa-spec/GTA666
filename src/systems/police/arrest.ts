@@ -7,7 +7,7 @@ const K = PoliceConfig.cop;
 const PROMPT_KEY = 'police.arrest';
 
 /**
- * BUSTED logic: while the level is ≤ 3 and the player holds still (on foot, or in a
+ * SEIZED logic: while the level is ≤ 3 and the player holds still (on foot, or in a
  * car that has stopped) with a cop inside 2.5 m who has line of sight, a contact timer
  * runs; at 1 s the player is arrested. The player system handles the respawn at the
  * police station and the bail fee (`kill('busted')`), the UI shows the card on
@@ -65,8 +65,8 @@ export class Arrest {
     const position = { x: p.x, y: p.y, z: p.z };
     // Leave the car first so the respawn does not teleport a "mounted" player.
     if (game.vehicles?.playerVehicle) game.vehicles.exitCurrent();
-    // `kill` emits player:died (UI: Wasted card); player:busted right after replaces it with the
-    // Busted card, which plays the `wanted.busted` sting itself.
+    // `kill` emits player:died (UI: Fallen card); player:busted right after replaces it with the
+    // Seized card, which plays the `wanted.busted` sting itself.
     game.player.kill('busted');
     game.events.emit('player:busted', { position });
     game.wanted?.clear('busted');

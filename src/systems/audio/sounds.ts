@@ -1,5 +1,5 @@
 /**
- * Every sound the game needs (SYSTEM_PROMPT §16 plus the needs of §5–§15).
+ * Every sound the game needs (the Leonida design spec §16 plus the needs of §5–§15).
  * Agent 7 implements each id procedurally; callers only ever reference these names.
  * Ids ending in `.loop` are expected to be started with `audio.loop()`.
  */
@@ -174,7 +174,7 @@ export const SOUND_IDS = [
   'ui.phone.ring.loop',
   'ui.phone.text',
   'ui.phone.hangup',
-  'ui.snapmatic',
+  'ui.snapshot',
   'ui.hitmarker',
   'ui.hitmarker.kill',
   'ui.save',

@@ -21,7 +21,7 @@ export type ShopItem = BuyableWeaponId | 'armor';
 /**
  * Stores: registers every store interior, staffs it while the player is inside,
  * runs the counter interactions (gun store UI, food, safehouse save), the
- * Vice Sprays drive-in, and hosts the phone. Robbery and the chop shop are
+ * The Cartwright drive-in, and hosts the phone. Robbery and the chop shop are
  * separate systems that read store state through `runtime()` / `activeStore()`.
  */
 export class ShopSystem implements GameSystem, IShopsPeer {

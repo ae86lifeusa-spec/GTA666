@@ -16,7 +16,7 @@ export class CharacterWheel {
   readonly el: HTMLElement;
   private readonly slots = new Map<CharacterId, HTMLElement>();
   private open = false;
-  private selected: CharacterId = 'lucia';
+  private selected: CharacterId = 'delilah';
   private selX = 0;
 
   constructor(
@@ -52,7 +52,7 @@ export class CharacterWheel {
     const g = canvas.getContext('2d');
     if (g && p) {
       const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
-      g.fillStyle = id === 'lucia' ? 'rgba(255,79,163,0.25)' : 'rgba(53,230,255,0.25)';
+      g.fillStyle = id === 'delilah' ? 'rgba(255,79,163,0.25)' : 'rgba(53,230,255,0.25)';
       g.fillRect(0, 0, 122, 122);
       g.fillStyle = hex(p.shirt);
       g.fillRect(28, 78, 66, 44);
@@ -60,7 +60,7 @@ export class CharacterWheel {
       g.fillRect(43, 30, 36, 44);
       g.fillStyle = hex(p.hair);
       g.fillRect(41, 22, 40, 16);
-      if (id === 'lucia') g.fillRect(39, 30, 6, 40);
+      if (id === 'delilah') g.fillRect(39, 30, 6, 40);
     }
     return canvas;
   }

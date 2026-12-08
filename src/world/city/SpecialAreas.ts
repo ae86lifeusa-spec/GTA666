@@ -27,8 +27,8 @@ export interface SpecialAreaOptions {
 }
 
 /**
- * Hand-authored set pieces: Vice Beach sand/boardwalk/pier and bayfront hotels,
- * the Docks cranes and marina, Grassrivers shacks and reeds, the Port Gellhorn
+ * Hand-authored set pieces: the Shore sand/boardwalk/pier and bayfront hotels,
+ * the Docks cranes and marina, the Wilderness shacks and reeds, the Goshen
  * trailer park, plus street furniture along every sidewalk.
  */
 export function buildSpecialAreas(opts: SpecialAreaOptions): { meshes: Mesh[]; buildings: number } {
@@ -103,7 +103,7 @@ export function buildSpecialAreas(opts: SpecialAreaOptions): { meshes: Mesh[]; b
 
   function bayfront(): void {
     // Hotels between the bay shore (x 500) and Bay Road (x 560), facing east onto the road.
-    const d = DISTRICT_BY_ID.viceBeach;
+    const d = DISTRICT_BY_ID.shore;
     for (let z = -600; z < 600; z += 100) {
       const lot: Lot = { x0: 506, x1: 550, z0: z + 10, z1: z + 100 - 10, facing: 'E', district: d };
       // Split the 80 m block face into two hotel lots.
@@ -164,7 +164,7 @@ export function buildSpecialAreas(opts: SpecialAreaOptions): { meshes: Mesh[]; b
   }
 
   function swamp(): void {
-    const d = DISTRICT_BY_ID.grassrivers;
+    const d = DISTRICT_BY_ID.wilderness;
     // Reeds and cypress around every pool, shacks along the dirt roads.
     for (const pool of SWAMP_POOLS) {
       const perimeter = 2 * (pool.x1 - pool.x0 + pool.z1 - pool.z0);
@@ -224,7 +224,7 @@ export function buildSpecialAreas(opts: SpecialAreaOptions): { meshes: Mesh[]; b
   }
 
   function trailerPark(): void {
-    // Reserved block in Port Gellhorn: rows of trailers on gravel with a few trees.
+    // Reserved block in Goshen: rows of trailers on gravel with a few trees.
     const x0 = -590;
     const x1 = -410;
     const z0 = -650;

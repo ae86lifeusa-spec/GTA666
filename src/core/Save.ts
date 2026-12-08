@@ -19,7 +19,7 @@ interface SaveFile {
  */
 export class Save {
   static readonly VERSION = 1;
-  static readonly KEY_PREFIX = 'leonida.save.';
+  static readonly KEY_PREFIX = 'godtheftauto.save.';
 
   private readonly registry = new Map<string, Serializable>();
 

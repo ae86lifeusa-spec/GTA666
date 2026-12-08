@@ -48,7 +48,7 @@ export interface FoodDef {
 
 export const FOOD: Readonly<Record<FoodId, FoodDef>> = {
   hotdog: { id: 'hotdog', name: 'Hot Dog', price: 10, heal: 25 },
-  waffle: { id: 'waffle', name: 'Waffle Stack', price: 15, heal: 50 },
+  waffle: { id: 'waffle', name: 'Honey Cakes', price: 15, heal: 50 },
   snack: { id: 'snack', name: 'Gas Station Snack', price: 5, heal: 15 },
 };
 

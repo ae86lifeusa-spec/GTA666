@@ -1,5 +1,5 @@
 /**
- * Blackjack table logic (SYSTEM_PROMPT §11). Pure and deterministic given the shoe.
+ * Blackjack table logic (the Leonida design spec §11). Pure and deterministic given the shoe.
  *
  * House rules: 6-deck shoe reshuffled at 25% penetration, dealer stands on soft 17,
  * natural blackjack pays 3:2, push returns the bet, no insurance, double on the

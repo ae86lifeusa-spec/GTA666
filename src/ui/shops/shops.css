@@ -1,4 +1,4 @@
-/* Bullet Barn store panel. Modal like the pause menu: captures the pointer, blocks gameplay input. */
+/* The Smithy store panel. Modal like the pause menu: captures the pointer, blocks gameplay input. */
 .shop-panel {
   position: absolute;
   inset: 0;

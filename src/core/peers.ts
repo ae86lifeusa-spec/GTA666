@@ -36,7 +36,7 @@ export type ParticleEffectId =
 
 export type CardKind = 'wasted' | 'busted' | 'missionPassed' | 'missionFailed' | 'custom';
 
-export type CharacterId = 'lucia' | 'jason';
+export type CharacterId = 'delilah' | 'samson';
 
 export interface DialogueLine {
   speaker: string;
@@ -179,7 +179,7 @@ export interface IPolicePeer {
 }
 
 export interface IShopsPeer {
-  /** Opens the Bullet Barn UI (player must be inside the interior). */
+  /** Opens the The Smithy UI (player must be inside the interior). */
   openGunStore(): void;
   /** Store ids that are closed for the day after a robbery. */
   isStoreClosed(storeId: string): boolean;

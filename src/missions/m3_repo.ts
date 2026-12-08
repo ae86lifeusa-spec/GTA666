@@ -9,10 +9,10 @@ import type { MissionDef } from './types';
 
 const story = STORY_BY_ID.get('m3')!;
 
-/** Vice Beach hotel lot (no landmark of its own): the block north of the 24/7 Vice Beach. */
+/** the Shore hotel lot (no landmark of its own): the block north of the 24/7 the Shore. */
 const HOTEL_LOT = { x: 735, y: 0, z: -272 };
 
-/** 3 — Repo: steal a red coupe from a Vice Beach hotel lot and bring it to Manny's chop shop. */
+/** 3 — Repo: steal a red coupe from a the Shore hotel lot and bring it to Ezer's chop shop. */
 export const m3: MissionDef = {
   id: story.id,
   name: story.name,
@@ -33,9 +33,9 @@ export const m3: MissionDef = {
         coupe = spawnVehicle(ctx, 'sports', spot.pos, spot.heading, { color: 0xd41c2c, driver: new IdleDriver() });
         if (coupe) (coupe as { driverTypeId?: string | null }).driverTypeId = 'business';
       }),
-      enterVehicle(() => coupe, 'Steal the ~y~red coupe~y~ from the Vice Beach hotel lot'),
-      escapeWanted('Lose the ~y~cops~y~ before Manny will see you'),
-      deliver(() => coupe, dropoff, 6, 'Deliver the coupe to ~y~Gellhorn Salvage~y~ at the docks'),
+      enterVehicle(() => coupe, 'Steal the ~y~red swift cart~y~ from the inn on the Shore'),
+      escapeWanted('Lose the ~y~guards~y~ before Ezer will see you'),
+      deliver(() => coupe, dropoff, 6, 'Deliver the cart to ~y~the Scrap Yard~y~ at the harbor'),
       action((ctx) => {
         if (ctx.game.systems.has('player') && ctx.game.player.isMounted) ctx.game.vehicles?.exitCurrent();
         if (coupe) ctx.game.vehicles?.despawn(coupe);

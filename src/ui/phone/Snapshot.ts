@@ -1,10 +1,10 @@
 import type { Game } from '../../core/Game';
 
 /**
- * Snapmatic: grabs the WebGL canvas as a PNG. The renderer does not preserve the
+ * Snapshot: grabs the WebGL canvas as a PNG. The renderer does not preserve the
  * drawing buffer, so a frame is rendered synchronously right before `toDataURL`.
  */
-export class Snapmatic {
+export class Snapshot {
   lastDataUrl: string | null = null;
   count = 0;
 
@@ -16,7 +16,7 @@ export class Snapmatic {
     const url = renderer.domElement.toDataURL('image/png');
     this.lastDataUrl = url;
     this.count++;
-    this.game.audio.play('ui.snapmatic');
+    this.game.audio.play('ui.snapshot');
     return url;
   }
 
@@ -25,7 +25,7 @@ export class Snapmatic {
     const url = this.lastDataUrl ?? this.capture();
     const a = document.createElement('a');
     a.href = url;
-    a.download = `leonida-snap-${Date.now()}.png`;
+    a.download = `god-theft-auto-snap-${Date.now()}.png`;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();

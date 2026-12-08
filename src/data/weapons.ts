@@ -2,7 +2,7 @@ import type { WeaponId } from '../core/peers';
 import type { SoundId } from '../systems/audio/sounds';
 
 /**
- * Weapon table from SYSTEM_PROMPT §8. Units: meters, seconds, degrees only for `spreadDeg`
+ * Weapon table from the Leonida design spec §8. Units: meters, seconds, degrees only for `spreadDeg`
  * (converted to radians in the weapon system). `spreadDeg` is the full cone angle.
  */
 export interface WeaponDef {

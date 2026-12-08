@@ -4,7 +4,7 @@ import type { ShopSystem } from '../../systems/shops';
 import { assert, Suite, waitFor, waitFrames } from './util';
 
 /**
- * Shops acceptance (docs/TEAM-PLAN.md Agent 9): Bullet Barn purchases, food, the
+ * Shops acceptance (docs/TEAM-PLAN.md Agent 9): The Smithy purchases, food, the
  * safehouse save point, the phone and the closed-store gate.
  * Run: npm run smoke -- --systems=world,player,camera,economy,interiors,weapons,peds,pickups,ui,navigation,shops,chopshop,robbery --name=shops --autotest=shops
  */
@@ -19,7 +19,7 @@ export default async function shops(game: Game): Promise<void> {
 
   await suite.check('interiors-registered', async () => {
     await waitFor(() => game.interiors?.has('gunstore') ?? false, 5000, 'gunstore interior registration');
-    for (const id of ['store_habana', 'store_gellhorn', 'store_downtown', 'store_beach', 'gas_station', 'waffle_hut', 'safehouse', 'jewelry', 'bank']) {
+    for (const id of ['store_lowercity', 'store_goshen', 'store_downtown', 'store_beach', 'gas_station', 'waffle_hut', 'safehouse', 'jewelry', 'bank']) {
       assert(game.interiors?.has(id), `interior ${id} not registered`);
     }
     assert(game.systems.has('chopshop'), 'chopshop system missing (src/systems/chopshop must be in the --systems list)');
@@ -30,7 +30,7 @@ export default async function shops(game: Game): Promise<void> {
     await waitFor(() => game.state.interior === 'gunstore', 6000, 'interior:entered gunstore');
     await waitFrames(game, 3);
     assert(status().current === 'gunstore', 'shop system did not register the visit');
-    if (game.systems.has('peds')) assert(status().clerk !== null, 'no clerk spawned in the Bullet Barn');
+    if (game.systems.has('peds')) assert(status().clerk !== null, 'no clerk spawned in the The Smithy');
   });
 
   await suite.check('buy-rifle', async () => {
@@ -114,7 +114,7 @@ export default async function shops(game: Game): Promise<void> {
     await waitFor(() => game.state.interior === null, 6000, 'interior:exited safehouse');
     game.debug.run('shops.close', 'store_beach');
     assert(system.isStoreClosed('store_beach'), 'store_beach should be closed');
-    assert(!system.isStoreClosed('store_habana'), 'store_habana should still be open');
+    assert(!system.isStoreClosed('store_lowercity'), 'store_lowercity should still be open');
     game.debug.run('shops.reopen', 'store_beach');
     assert(!system.isStoreClosed('store_beach'), 'store_beach should reopen');
   });
@@ -125,7 +125,7 @@ export default async function shops(game: Game): Promise<void> {
     assert(system.phone.isOpen, 'phone did not open');
     assert(game.input.isBlocked, 'phone should block gameplay input');
     const url = (await game.debug.run('phone.snap')) as string;
-    assert(typeof url === 'string' && url.startsWith('data:image/png'), `snapmatic returned ${String(url).slice(0, 30)}`);
+    assert(typeof url === 'string' && url.startsWith('data:image/png'), `snapshot returned ${String(url).slice(0, 30)}`);
     game.debug.run('phone.app', 'feed');
     const feed = game.debug.run('phone.feed') as string[];
     assert(feed.length > 0, 'feed should have at least the welcome post');

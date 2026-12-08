@@ -4,7 +4,7 @@ import { explosionFalloff, partMultiplier } from '../../src/systems/damage/fallo
 import { Inventory } from '../../src/systems/weapons/Inventory';
 
 describe('weapon table', () => {
-  it('matches SYSTEM_PROMPT §8', () => {
+  it('matches the Leonida design spec §8', () => {
     expect(WEAPON_ORDER).toEqual(['fists', 'pistol', 'smg', 'shotgun', 'rifle', 'sniper', 'sling', 'staff', 'sword']);
     expect(WEAPONS.pistol).toMatchObject({ damage: 25, rpm: 300, magazine: 12, range: 60, spreadDeg: 1.5, price: 500, ammoPrice: 30 });
     // Prices mirror data/prices.ts (WEAPON_PRICES), the authoritative store table.

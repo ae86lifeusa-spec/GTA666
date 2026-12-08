@@ -3,7 +3,7 @@ import { PED_PALETTES, type PedPalette } from '../gfx/PedBuilder';
 import type { DistrictId } from './districts';
 
 /**
- * Pedestrian archetypes (SYSTEM_PROMPT §7). Spawn weight for a type in a district is
+ * Pedestrian archetypes (the Leonida design spec §7). Spawn weight for a type in a district is
  * `districtWeights[district] * (night ? nightWeight : dayWeight)`; types with no entry
  * for a district never spawn there ambiently. Cops, SWAT, guards, clerks and the two
  * protagonists are only spawned on request by other systems.
@@ -22,8 +22,8 @@ export type PedTypeId =
   | 'swat'
   | 'guard'
   | 'clerk'
-  | 'lucia'
-  | 'jason'
+  | 'delilah'
+  | 'samson'
   | 'israelite'
   | 'philistine'
   | 'roman'
@@ -77,7 +77,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xff6fa3, 0x35e6ff, 0xfff05a, 0x7dff8a, 0xffffff], [0x35e6ff, 0xff6fa3, 0xfff0d0, 0x1a1a1a, 0xff8a1f], 0xfff0d0, ALL_SKINS, [HAIR.blond, HAIR.brown, HAIR.black, HAIR.pink]),
     walkSpeed: 1.2,
     runSpeed: 5.5,
-    districtWeights: { viceBeach: 3 },
+    districtWeights: { shore: 3 },
     dayWeight: 1,
     nightWeight: 0.3,
     fightChance: 0.1,
@@ -90,7 +90,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xffd166, 0x06d6a0, 0xef476f, 0x118ab2, 0xf78c6b], [0xf5efe0, 0x8b7355, 0x2c3444, 0xf5efe0], 0xffffff, ALL_SKINS, ALL_HAIR),
     walkSpeed: 1.1,
     runSpeed: 5.0,
-    districtWeights: { viceBeach: 2, downtown: 1.2, littleHabana: 0.4 },
+    districtWeights: { shore: 2, downtown: 1.2, lowerCity: 0.4 },
     dayWeight: 1,
     nightWeight: 0.5,
     fightChance: 0.05,
@@ -103,7 +103,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0x1f1f2a, 0x2b2b3a, 0x3a3a4a, 0xf2f2f2, 0x4a2a3a], [0x1a1a24, 0x2a2a34, 0x1a1a24, 0x2c3444], 0x101010, ALL_SKINS, [HAIR.black, HAIR.brown, HAIR.grey, HAIR.blond]),
     walkSpeed: 1.6,
     runSpeed: 5.5,
-    districtWeights: { downtown: 3, viceBeach: 0.4 },
+    districtWeights: { downtown: 3, shore: 0.4 },
     dayWeight: 1,
     nightWeight: 0.35,
     fightChance: 0.1,
@@ -116,7 +116,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xff3d7f, 0x39ff88, 0x2bd9ff, 0xffe14d], [0x1a1a1a, 0x2c3444, 0x1a1a1a, 0x3a1a4a], 0xffffff, ALL_SKINS, [HAIR.blond, HAIR.black, HAIR.brown]),
     walkSpeed: 3.4,
     runSpeed: 6.0,
-    districtWeights: { viceBeach: 1.5, downtown: 0.3 },
+    districtWeights: { shore: 1.5, downtown: 0.3 },
     dayWeight: 1,
     nightWeight: 0,
     fightChance: 0.1,
@@ -129,7 +129,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xd9c4a5, 0xb8c9d9, 0xe8a25a, 0xf5efe0, 0x8fbf8f], [0xc9c0a8, 0x8b7355, 0x2c3444], 0x3a2a1a, ALL_SKINS, [HAIR.grey, HAIR.grey, HAIR.grey]),
     walkSpeed: 0.8,
     runSpeed: 3.0,
-    districtWeights: { littleHabana: 2.5, portGellhorn: 2.5, viceBeach: 0.4, downtown: 0.3 },
+    districtWeights: { lowerCity: 2.5, goshen: 2.5, shore: 0.4, downtown: 0.3 },
     dayWeight: 1,
     nightWeight: 0.2,
     fightChance: 0,
@@ -142,7 +142,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xff2bd6, 0x2bfff0, 0xb52bff, 0xffffff, 0x000000], [0x000000, 0x1a1a24, 0xff2bd6, 0x000000], 0x000000, ALL_SKINS, [HAIR.pink, HAIR.black, HAIR.blond, HAIR.black]),
     walkSpeed: 1.2,
     runSpeed: 5.5,
-    districtWeights: { viceBeach: 3, downtown: 0.6 },
+    districtWeights: { shore: 3, downtown: 0.6 },
     dayWeight: 0,
     nightWeight: 1,
     fightChance: 0.15,
@@ -155,7 +155,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     palettes: variants([0xff8a1f, 0xffd21f, 0x8a8a8a, 0x3a4a7a], [0x3a4a7a, 0x3a4a7a, 0x2c3444, 0x5a4a3a], 0x3a2a1a, ALL_SKINS, ALL_HAIR),
     walkSpeed: 1.3,
     runSpeed: 5.3,
-    districtWeights: { docks: 3, portGellhorn: 1.5, littleHabana: 0.8, downtown: 0.3 },
+    districtWeights: { docks: 3, goshen: 1.5, lowerCity: 0.8, downtown: 0.3 },
     dayWeight: 1,
     nightWeight: 0.5,
     fightChance: 0.2,
@@ -241,9 +241,9 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     isCop: false,
     ambient: false,
   },
-  lucia: {
-    id: 'lucia',
-    palettes: [PED_PALETTES.lucia],
+  delilah: {
+    id: 'delilah',
+    palettes: [PED_PALETTES.delilah],
     walkSpeed: 2.0,
     runSpeed: 7.0,
     districtWeights: {},
@@ -254,9 +254,9 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     isCop: false,
     ambient: false,
   },
-  jason: {
-    id: 'jason',
-    palettes: [PED_PALETTES.jason],
+  samson: {
+    id: 'samson',
+    palettes: [PED_PALETTES.samson],
     walkSpeed: 2.0,
     runSpeed: 7.0,
     districtWeights: {},
@@ -280,7 +280,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     ),
     walkSpeed: 1.5,
     runSpeed: 5.5,
-    districtWeights: { downtown: 2, littleHabana: 2, portGellhorn: 1, docks: 1, grassrivers: 1 },
+    districtWeights: { downtown: 2, lowerCity: 2, goshen: 1, docks: 1, wilderness: 1 },
     dayWeight: 1,
     nightWeight: 0.35,
     fightChance: 0.1,
@@ -300,7 +300,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     ),
     walkSpeed: 1.6,
     runSpeed: 6.0,
-    districtWeights: { portGellhorn: 1.5, docks: 1 },
+    districtWeights: { goshen: 1.5, docks: 1 },
     dayWeight: 1,
     nightWeight: 0.6,
     fightChance: 0.6,
@@ -340,7 +340,7 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     ),
     walkSpeed: 1.2,
     runSpeed: 5.0,
-    districtWeights: { downtown: 1.5, littleHabana: 1 },
+    districtWeights: { downtown: 1.5, lowerCity: 1 },
     dayWeight: 1,
     nightWeight: 0.2,
     fightChance: 0,

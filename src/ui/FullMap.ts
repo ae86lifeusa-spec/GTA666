@@ -16,6 +16,7 @@ import {
   type MapView,
 } from './MapDraw';
 import type { MapLayer } from './MapLayer';
+import { GAME_SUBTITLE, GAME_TITLE } from '../data/game';
 
 const F = UiConfig.map;
 
@@ -51,7 +52,7 @@ export class FullMap implements UiComponent {
     this.el.hidden = true;
     this.canvas = el('canvas');
     const side = el('div', 'fullmap-side');
-    side.append(el('div', 'fullmap-title', 'Vice City'), el('div', 'fullmap-sub', 'Leonida'));
+    side.append(el('div', 'fullmap-title', GAME_SUBTITLE), el('div', 'fullmap-sub', GAME_TITLE));
     this.legend = el('div', 'fullmap-legend');
     side.appendChild(this.legend);
     const hints = el('div', 'fullmap-hints');

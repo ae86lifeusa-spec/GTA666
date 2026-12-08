@@ -5,7 +5,7 @@ import { StoreKit, counter, entrance, storeOffset, type StoreLayout } from './St
 
 const ROOM = { w: 14, d: 10, h: 3.2 };
 
-/** Waffle Hut: counter with stools along the west wall, booths along the east wall, checkerboard floor. */
+/** The Tavern: counter with stools along the west wall, booths along the east wall, checkerboard floor. */
 export function createDinerInterior(store: StoreDef, slot: number): StoreInterior {
   const ox = storeOffset(slot);
   const P = (x: number, y: number, z: number) => ({ x: x + ox, y, z });

@@ -9,7 +9,7 @@ import { ResprayConfig } from './config';
 import { PromptSlot } from './prompt';
 
 /**
- * Vice Sprays drive-in. A volume in front of the garage door; stop a vehicle in
+ * The Cartwright drive-in. A volume in front of the garage door; stop a vehicle in
  * it and press E to pay for a fresh coat. Clears the wanted level only when no
  * cop currently has eyes on the player — otherwise the shop won't touch it.
  */

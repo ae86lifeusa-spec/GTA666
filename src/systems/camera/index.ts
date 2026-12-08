@@ -11,7 +11,7 @@ export type CameraMode = 'thirdPerson' | 'aim' | 'vehicle' | 'cinematic' | 'map'
 const C = Config.camera;
 
 /**
- * GTA V-style camera. Yaw 0 looks toward -Z; forward = (-sin yaw, 0, -cos yaw).
+ * third-person camera. Yaw 0 looks toward -Z; forward = (-sin yaw, 0, -cos yaw).
  * Pitch is positive when the camera is above the pivot looking down.
  */
 export class CameraSystem implements GameSystem {
@@ -221,7 +221,7 @@ export class CameraSystem implements GameSystem {
     this.currentDistance = allowed < this.currentDistance ? allowed : this.currentDistance + (allowed - this.currentDistance) * Math.min(1, this.game.time.realDt * 4);
     this.desiredPos.copy(this.pivot).addScaledVector(this.dir, this.currentDistance);
     this.desiredPos.y += heightAbovePivot * (this.currentDistance / distance);
-    // Look slightly ahead of the character so it sits left of center like GTA.
+    // Look slightly ahead of the character so it sits left of center.
     this.forward(this.rayDir);
     this.desiredLook.copy(this.pivot).addScaledVector(this.rayDir, 1.5);
   }
