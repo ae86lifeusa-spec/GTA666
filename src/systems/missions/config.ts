@@ -19,7 +19,7 @@ export const MissionsConfig = {
     seconds: 4,
     /** Card duration while the debug `complete` action drives a mission. */
     fastSeconds: 0.2,
-    /** Seconds after respawn before the MISSION FAILED card (lets FALLEN finish). */
+    /** Seconds after respawn before the MISSION FAILED card (lets DAMNED finish). */
     afterRespawnDelay: 0.6,
   },
   casino: {

@@ -121,9 +121,9 @@ export class UiSystem implements GameSystem, IUiPeer {
     this.offs.push(
       game.events.on('player:died', () => {
         // `Arrest.bust()` emits player:busted synchronously after `kill('busted')` → player:died;
-        // defer so the Seized card (and its sting) claims the slot and Fallen never flashes.
+        // defer so the Seized card (and its sting) claims the slot and Damned never flashes.
         queueMicrotask(() => {
-          if (this.cards.activeKind !== 'busted') void this.card('wasted', 'Fallen');
+          if (this.cards.activeKind !== 'busted') void this.card('wasted', 'Damned');
         });
       }),
       game.events.on('player:busted', () => void this.card('busted', 'Seized')),

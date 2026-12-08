@@ -65,7 +65,7 @@ export class Arrest {
     const position = { x: p.x, y: p.y, z: p.z };
     // Leave the car first so the respawn does not teleport a "mounted" player.
     if (game.vehicles?.playerVehicle) game.vehicles.exitCurrent();
-    // `kill` emits player:died (UI: Fallen card); player:busted right after replaces it with the
+    // `kill` emits player:died (UI: Damned card); player:busted right after replaces it with the
     // Seized card, which plays the `wanted.busted` sting itself.
     game.player.kill('busted');
     game.events.emit('player:busted', { position });

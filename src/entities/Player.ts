@@ -113,7 +113,7 @@ export class Player implements Entity, IDamageable {
     this.prevPos.copy(this.currPos);
     if (this.mounted) return;
     if (!this.isAlive) {
-      // Real time: the FALLEN card runs the clock at 0.25x and must line up with the respawn.
+      // Real time: the DAMNED card runs the clock at 0.25x and must line up with the respawn.
       const scale = this.game.time.scale;
       this.deathTimer -= scale > 0 ? dt / scale : dt;
       this.velocity.x = 0;
