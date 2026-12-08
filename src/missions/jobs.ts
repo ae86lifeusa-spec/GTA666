@@ -22,6 +22,7 @@ const NAMES: Record<VehicleArchetypeId, string> = {
   swat: 'SWAT truck',
   chariot: 'chariot',
   donkey: 'donkey',
+  horse: 'horse',
 };
 
 /** Repeatable after the finale: bring Ezer the chop shop's wanted archetype. */

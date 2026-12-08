@@ -11,7 +11,7 @@ import type { DamageInfo, Entity, IPed, IVehicle, PedBrain, V3, VehicleDriver } 
 import type { CrimeType } from './Events';
 import type { Blip, WantedState } from './GameState';
 
-export type VehicleArchetypeId = 'sedan' | 'sports' | 'muscle' | 'suv' | 'pickup' | 'van' | 'taxi' | 'police' | 'swat' | 'chariot' | 'donkey';
+export type VehicleArchetypeId = 'sedan' | 'sports' | 'muscle' | 'suv' | 'pickup' | 'van' | 'taxi' | 'police' | 'swat' | 'chariot' | 'donkey' | 'horse';
 
 export type WeaponId = 'fists' | 'pistol' | 'smg' | 'shotgun' | 'rifle' | 'sniper' | 'sling' | 'staff' | 'sword';
 

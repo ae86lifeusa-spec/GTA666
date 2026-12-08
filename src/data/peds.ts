@@ -31,7 +31,8 @@ export type PedTypeId =
   | 'moses'
   | 'aaron'
   | 'david'
-  | 'goliath';
+  | 'goliath'
+  | 'egyptian';
 
 export interface PedTypeDef {
   id: PedTypeId;
@@ -287,6 +288,26 @@ export const PED_TYPES: Record<PedTypeId, PedTypeDef> = {
     defaultWeapon: null,
     isCop: false,
     ambient: true,
+  },
+  /** Egyptian guards — Pharaoh's soldiers. Spawned by missions only (the Exodus). */
+  egyptian: {
+    id: 'egyptian',
+    palettes: variants(
+      [0xe8dcc0, 0xd8cca8, 0xf0e6cc, 0xe0d2b0],
+      [0xc9a227, 0xb08a1a, 0xc9a227, 0xb08a1a],
+      0x1a1a1a,
+      [SKIN.brown, SKIN.tan, SKIN.dark, SKIN.brown],
+      [HAIR.black, HAIR.black, HAIR.black, HAIR.black],
+    ),
+    walkSpeed: 1.5,
+    runSpeed: 6.0,
+    districtWeights: {},
+    dayWeight: 0,
+    nightWeight: 0,
+    fightChance: 1,
+    defaultWeapon: 'sword',
+    isCop: false,
+    ambient: false,
   },
   /** Philistines — hostile to Israelites; the Bride Price mission's enemy. */
   philistine: {

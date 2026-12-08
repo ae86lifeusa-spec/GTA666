@@ -8,6 +8,20 @@ export const DIALOGUE = {
   // BIBLE VI: Mission 1 — The Burning Bush (Exodus 3). Wording follows the
   // design doc: the bush burns and is not consumed; you are called, not
   // chasing a score. No Bible verse is quoted on screen.
+  ot1_start: [
+    { speaker: 'Elder', text: 'The firstborn of Egypt are dead. Pharaoh says go. By morning he will say otherwise.' },
+    { speaker: 'Moses', text: 'Then we go tonight. I need a staff, and we need horses.' },
+    { speaker: 'Elder', text: 'Acacia wood by the fields. The smith at the well has bronze. The horses are in Pharaoh\'s stables, behind his guards.' },
+  ],
+  ot1_sea: [
+    { speaker: 'Moses', text: 'The sea in front. Chariots behind.' },
+    { speaker: 'Moses', text: 'Stand firm. Watch.' },
+  ],
+  ot1_done: [
+    { speaker: 'Moses', text: 'The water has taken them. Not one chariot is left.' },
+    { speaker: 'Elder', text: 'We are free. Where now?' },
+    { speaker: 'Moses', text: 'The mountain. Something is waiting there.' },
+  ],
   b1_bush: [
     { speaker: 'Moses', text: 'The bush burns — and is not consumed.' },
     { speaker: 'The Voice', text: 'Moses. You are called, not chasing a score.' },

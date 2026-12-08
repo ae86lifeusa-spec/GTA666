@@ -215,7 +215,7 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     this.retry?.update();
     if (this.newGameTimer >= 0) {
       this.newGameTimer -= realDt;
-      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active) this.start('b1');
+      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active) this.start('ot1');
     }
     this.markerTick -= realDt;
     if (this.markerTick <= 0) {

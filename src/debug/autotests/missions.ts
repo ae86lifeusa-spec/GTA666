@@ -27,11 +27,12 @@ export default async function missions(game: Game): Promise<void> {
 
   await suite.check('list-and-unlocks', () => {
     const all = list();
-    assert(all.length >= 11, `expected 9 story missions + 2 jobs, got ${all.length}`);
-    assert(stateOf('b1') === 'available', `b1 should be available, got ${stateOf('b1')}`);
+    assert(all.length >= 12, `expected 10 story missions + 2 jobs, got ${all.length}`);
+    assert(stateOf('ot1') === 'available', `ot1 should be available, got ${stateOf('ot1')}`);
+    assert(stateOf('b1') === 'locked', `b1 should be locked until ot1, got ${stateOf('b1')}`);
     assert(stateOf('m1') === 'available', `m1 should be available, got ${stateOf('m1')}`);
     assert(stateOf('m2') === 'locked', `m2 should be locked, got ${stateOf('m2')}`);
-    assert(peer.available().some((m) => m.id === 'b1'), 'available() misses b1');
+    assert(peer.available().some((m) => m.id === 'ot1'), 'available() misses ot1');
     assert(peer.available().some((m) => m.id === 'm1'), 'available() misses m1');
   });
 
@@ -86,7 +87,7 @@ export default async function missions(game: Game): Promise<void> {
     }
   });
 
-  for (const id of ['b1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'job_chopshop', 'job_robbery']) {
+  for (const id of ['ot1', 'b1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'job_chopshop', 'job_robbery']) {
     await suite.check(`complete-${id}`, async () => {
       const errorsBefore = game.debug.errors.length;
       const status = (await game.debug.run('missions.complete', id)) as string;

@@ -39,7 +39,8 @@ export interface StoryMissionDef {
 }
 
 export const STORY_MISSIONS: readonly StoryMissionDef[] = [
-  { id: 'b1', name: 'The Burning Bush', contact: 'moses', markerLandmarkId: 'mud_club', markerOffset: 8, reward: 100, repeatable: false, blurb: 'Moses, tending the flock in the Wilderness, sees a bush that burns — and is not consumed.' },
+  { id: 'ot1', name: 'The Exodus', contact: 'moses', markerLandmarkId: 'prison', markerOffset: 30, reward: 500, repeatable: false, blurb: "Egypt is broken. Arm yourself, take Pharaoh's horses and lead the people through the Red Sea." },
+  { id: 'b1', name: 'The Burning Bush', contact: 'moses', unlockedAfter: 'ot1', markerLandmarkId: 'mud_club', markerOffset: 8, reward: 100, repeatable: false, blurb: 'Moses, tending the flock in the Wilderness, sees a bush that burns — and is not consumed.' },
   { id: 'm1', name: 'Out of Prison', contact: 'samson', markerLandmarkId: 'prison', markerOffset: 8, reward: 500, repeatable: false, blurb: "Delilah walks out of Pharaoh's prison. Samson is waiting." },
   { id: 'm2', name: 'Well Money', contact: 'samson', unlockedAfter: 'm1', reward: 300, repeatable: false, blurb: "We're broke. The well in Goshen isn't." },
   { id: 'm3', name: 'Repo', contact: 'ezer', unlockedAfter: 'm2', reward: 1500, repeatable: false, blurb: 'A swift cart outside an inn on the Shore has a new owner.' },
