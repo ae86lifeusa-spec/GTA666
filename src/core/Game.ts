@@ -279,6 +279,7 @@ export class Game {
     const realDt = Math.min(Config.loop.maxFrameDt, Math.max(0, (nowMs - this.lastFrameMs) / 1000));
     this.lastFrameMs = nowMs;
 
+    this.input.mounted = this.systems.has('player') && this.player.isMounted;
     this.input.beginFrame();
     this.time.advance(realDt);
     const dt = this.time.dt;

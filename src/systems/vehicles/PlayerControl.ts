@@ -60,9 +60,10 @@ export class PlayerControl {
       }
       const blocked = input.isBlocked;
       const c = v.controls;
-      c.throttle = !blocked && input.isDown('KeyW') ? 1 : 0;
-      c.brake = !blocked && input.isDown('KeyS') ? 1 : 0;
-      c.steer = blocked ? 0 : (input.isDown('KeyD') ? 1 : 0) - (input.isDown('KeyA') ? 1 : 0);
+      c.throttle = blocked ? 0 : Math.max(input.isDown('KeyW') ? 1 : 0, input.padThrottle);
+      c.brake = blocked ? 0 : Math.max(input.isDown('KeyS') ? 1 : 0, input.padBrake);
+      const keySteer = (input.isDown('KeyD') ? 1 : 0) - (input.isDown('KeyA') ? 1 : 0);
+      c.steer = blocked ? 0 : input.padSteer !== 0 ? input.padSteer : keySteer;
       c.handbrake = !blocked && input.isDown('Space');
       if (!blocked && input.wasPressed('KeyH')) this.honk(v);
       if (!blocked && input.wasPressed('KeyL')) v.lightsOverride = !v.state.lightsOn;
