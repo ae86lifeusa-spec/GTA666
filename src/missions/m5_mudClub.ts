@@ -15,7 +15,7 @@ const GANG_COUNT = 6;
 const AMBUSH_RADIUS = 14;
 const SURVIVE_SECONDS = 90;
 
-/** 5 — Mud Club: courier run to the Gator Pit that turns into an ambush; leave in the pickup. */
+/** 5 — Mud Club: courier run to the Marsh Camp that turns into an ambush; leave in the pickup. */
 export const m5: MissionDef = {
   id: story.id,
   name: story.name,
@@ -32,9 +32,9 @@ export const m5: MissionDef = {
     const escape = roadPointNear(ctx.game, ESCAPE_AREA).pos;
     return [
       cutscene(sceneTalk('m5_start', dialogue('m5_start'))),
-      goto(pkg, 2.5, 'Pick up the ~y~package~y~ Downtown'),
+      goto(pkg, 2.5, 'Pick up the ~y~bundle~y~ in Jerusalem'),
       action((c) => c.game.ui?.notify('Package collected', 'info')),
-      goto(club, 8, 'Deliver the package to the ~y~Gator Pit~y~ in Grassrivers', { blip: 'club' }),
+      goto(club, 8, 'Deliver the bundle to the ~y~Marsh Camp~y~ in the Wilderness', { blip: 'club' }),
       cutscene({
         id: 'm5_ambush',
         letterbox: false,
@@ -44,8 +44,8 @@ export const m5: MissionDef = {
           { run: () => spawnAmbush(ctx, club, gang, (v) => (truck = v)) },
         ],
       }),
-      survive(SURVIVE_SECONDS, 'Survive the ~y~ambush~y~ — the rifle is on the ground', { orKill: () => gang, showTimer: true }),
-      goto(escape, 8, 'Take the ~y~pickup~y~ and get out of the swamp', { vehicle: () => truck, blip: 'vehicle' }),
+      survive(SURVIVE_SECONDS, 'Survive the ~y~ambush~y~ — weapons are on the ground', { orKill: () => gang, showTimer: true }),
+      goto(escape, 8, 'Take the ~y~ox cart~y~ and get out of the marsh', { vehicle: () => truck, blip: 'vehicle' }),
       cutscene(sceneTalk('m5_done', dialogue('m5_done'))),
     ];
   },

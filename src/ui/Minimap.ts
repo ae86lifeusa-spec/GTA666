@@ -23,7 +23,7 @@ import './minimap.css';
 const M = UiConfig.minimap;
 
 /**
- * Bottom-left rotating minimap with GTA V health/armor bars underneath. The static
+ * Bottom-left rotating minimap with health/armor bars underneath. The static
  * city is a pre-rendered layer; everything drawn per frame is allocation-free.
  */
 export class Minimap implements UiComponent {

@@ -107,7 +107,7 @@ export const UI_RECIPES: RecipeTable<'ui.'> = {
       s.tone({ at: s.t + 0.02, freq: 400, dur: 0.15, vol: 0.2, shape: 'hold', release: 0.03 });
     },
   },
-  'ui.snapmatic': {
+  'ui.snapshot': {
     build: (s) => {
       s.click(s.t, 0.45, 3000, 3, 0.01);
       s.noiseBurst({ at: s.t + 0.01, dur: 0.04, vol: 0.25, filter: 'bandpass', freq: 1200, q: 1.5 });

@@ -20,7 +20,7 @@ export default async function foundation(game: Game): Promise<void> {
     for (const id of ['world', 'player', 'camera']) assert(game.systems.has(id), `system ${id} missing`);
   });
 
-  // Open sand strip on Vice Beach: nothing to bump into while walking north.
+  // Open sand strip on the Shore: nothing to bump into while walking north.
   player.teleport({ x: 918, y: 0, z: 120 }, Math.PI);
   game.camera.setOrbit(0, 0.2);
   await waitFrames(game, 5);
@@ -196,7 +196,7 @@ export default async function foundation(game: Game): Promise<void> {
     assert(game.debug.errorCount === 0, `${game.debug.errorCount} console errors: ${game.debug.errors.join(' | ')}`);
   });
 
-  // Leave the camera on the Vice Beach sunset for the screenshot.
+  // Leave the camera on the the Shore sunset for the screenshot.
   game.time.setHour(18.5);
   player.teleport({ x: 575, y: 0, z: 40 }, -Math.PI / 2);
   game.camera.setOrbit(-Math.PI / 2 - 0.35, 0.12);

@@ -1,4 +1,4 @@
-/* Radial weapon wheel (hold Tab). Flat, high contrast, GTA-style. */
+/* Radial weapon wheel (hold Tab). Flat, high contrast, classic open-world. */
 
 /* `#ui > *` re-enables pointer events; the wheel is mouse-delta driven and must not swallow clicks. */
 #ui .weapon-wheel {

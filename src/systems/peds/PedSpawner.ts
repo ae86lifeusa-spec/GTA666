@@ -36,7 +36,7 @@ export class PedSpawner {
     const district = this.game.world.districtAt(playerPos);
     const density = district ? district.pedDensity : S.fallbackDensity;
     const night = this.game.time.isNight;
-    const timeFactor = !night ? 1 : district?.id === 'viceBeach' ? S.beachNightFactor : S.nightFactor;
+    const timeFactor = !night ? 1 : district?.id === 'shore' ? S.beachNightFactor : S.nightFactor;
     return Math.max(S.minCount, Math.min(S.maxCount, Math.round(S.baseCount * density * timeFactor)));
   }
 

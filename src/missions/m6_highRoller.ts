@@ -8,7 +8,7 @@ import type { MissionDef } from './types';
 const story = STORY_BY_ID.get('m6')!;
 const TARGET_WINNINGS = 2000;
 
-/** 6 — High Roller: meet Dominic at Leonida Palms and walk out $2,000 up. */
+/** 6 — High Roller: meet Laban at the Dice House and walk out $2,000 up. */
 export const m6: MissionDef = {
   id: story.id,
   name: story.name,
@@ -20,7 +20,7 @@ export const m6: MissionDef = {
   build() {
     const entrance = doorFront('casino', 5);
     return [
-      goto(entrance, 6, 'Go to ~y~Leonida Palms~y~ Downtown', { blip: 'casino' }),
+      goto(entrance, 6, 'Go to ~y~the Dice House~y~ in Jerusalem', { blip: 'casino' }),
       cutscene(sceneOrbit('m6_start', entrance, dialogue('m6_start'))),
       winAtCasino(TARGET_WINNINGS, entrance, 'Win at the ~y~tables~y~ inside — blackjack counts'),
       cutscene(sceneTalk('m6_done', dialogue('m6_done'))),

@@ -19,7 +19,7 @@ function asWeaponId(id: string | null): WeaponId | null {
 }
 
 /**
- * SYSTEM_PROMPT §7 civilian state machine: WANDER along sidewalks with pauses,
+ * the Leonida design spec §7 civilian state machine: WANDER along sidewalks with pauses,
  * IDLE_GROUP chatter, COWER when aimed at (robbery after 1.5 s), FLEE from threats,
  * CALL_POLICE for a tenth of witnesses, FIGHT when provoked. Gang peds reuse it with
  * `fightsBack` so any damage turns into a fight and gunfire nearby is ignored.

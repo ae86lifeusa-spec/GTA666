@@ -183,7 +183,7 @@
   box-shadow: 0 0 6px rgba(255, 210, 63, 0.55);
 }
 
-/* The HUD fades while a menu owns the screen (GTA V hides it in the pause menu). */
+/* The HUD fades while a menu owns the screen. */
 .ui-root.menu-open .hud,
 .ui-root.menu-open .minimap,
 .ui-root.menu-open .bottom-stack,

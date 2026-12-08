@@ -10,7 +10,7 @@ const A = CharactersConfig.ability;
 const tmp = new Vector3();
 
 /**
- * Adrenaline visuals: a coloured vignette while the ability runs and, for Jason, red
+ * Adrenaline visuals: a coloured vignette while the ability runs and, for Samson, red
  * markers projected over nearby ped heads (DOM, pooled, ≤ `maxMarkers`).
  */
 export class AbilityFx {
@@ -38,7 +38,7 @@ export class AbilityFx {
 
   start(character: CharacterId): void {
     this.vignette.className = `ability-vignette ${character} on`;
-    this.markersOn = character === 'jason';
+    this.markersOn = character === 'samson';
   }
 
   stop(): void {

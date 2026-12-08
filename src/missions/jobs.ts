@@ -24,7 +24,7 @@ const NAMES: Record<VehicleArchetypeId, string> = {
   donkey: 'donkey',
 };
 
-/** Repeatable after the finale: bring Manny the chop shop's wanted archetype. */
+/** Repeatable after the finale: bring Ezer the chop shop's wanted archetype. */
 export const jobChopShop: MissionDef = {
   id: chop.id,
   name: chop.name,
@@ -81,7 +81,7 @@ export const jobRobbery: MissionDef = {
   build() {
     return [
       cutscene(sceneTalk('job_robbery', dialogue('job_robbery'))),
-      robStore(null, null, 'Rob ~y~any store~y~ — aim at the clerk behind the register'),
+      robStore(null, null, 'Rob ~y~any market stall~y~ — threaten the merchant behind the strongbox'),
       escapeWanted(),
       action((c) => c.game.ui?.notify('Ray: "Clean. Come back tomorrow."', 'info')),
     ];

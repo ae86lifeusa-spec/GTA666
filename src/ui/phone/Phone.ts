@@ -5,7 +5,7 @@ import { formatCash } from '../format';
 import { MenuNav } from '../MenuNav';
 import { Feed } from './Feed';
 import './phone.css';
-import { Snapmatic } from './Snapmatic';
+import { Snapshot } from './Snapshot';
 
 type AppId = 'home' | 'contacts' | 'map' | 'snap' | 'feed';
 
@@ -19,7 +19,7 @@ interface AppDef {
 const APPS: readonly AppDef[] = [
   { id: 'contacts', label: 'Contacts', glyph: '☎', color: '#4ee06a' },
   { id: 'map', label: 'Map', glyph: '◎', color: '#35e6ff' },
-  { id: 'snap', label: 'Snapmatic', glyph: '◉', color: '#ffd23f' },
+  { id: 'snap', label: 'Snapshot', glyph: '◉', color: '#ffd23f' },
   { id: 'feed', label: 'Feed', glyph: '#', color: '#ff4fa3' },
 ];
 
@@ -31,7 +31,7 @@ const APPS: readonly AppDef[] = [
 export class Phone {
   readonly el: HTMLElement;
   readonly feed: Feed;
-  readonly snapmatic: Snapmatic;
+  readonly snapshot: Snapshot;
   private readonly screenTitle: HTMLElement;
   private readonly body: HTMLElement;
   private readonly clock: HTMLElement;
@@ -43,7 +43,7 @@ export class Phone {
 
   constructor(private readonly game: Game) {
     this.feed = new Feed(game);
-    this.snapmatic = new Snapmatic(game);
+    this.snapshot = new Snapshot(game);
     this.el = el('div', 'phone-layer');
     const shell = el('div', 'phone');
     const screen = el('div', 'phone-screen');
@@ -109,7 +109,7 @@ export class Phone {
 
   /** Captures a screenshot (also used by the debug action / autotest). */
   async snap(): Promise<string> {
-    const url = this.snapmatic.capture();
+    const url = this.snapshot.capture();
     if (this.opened && this.app === 'snap') this.render();
     return url;
   }
@@ -236,8 +236,8 @@ export class Phone {
   }
 
   private renderSnap(): void {
-    setText(this.screenTitle, 'Snapmatic');
-    const last = this.snapmatic.lastDataUrl;
+    setText(this.screenTitle, 'Snapshot');
+    const last = this.snapshot.lastDataUrl;
     if (last) {
       const img = el('img', 'phone-snap');
       img.src = last;
@@ -246,9 +246,9 @@ export class Phone {
     } else {
       this.body.appendChild(el('div', 'phone-empty', 'No snaps yet.'));
     }
-    const take = this.row('Take photo', `${this.snapmatic.count} taken`, () => void this.snap());
+    const take = this.row('Take photo', `${this.snapshot.count} taken`, () => void this.snap());
     const save = this.row('Save last photo', 'downloads a PNG', () => {
-      this.snapmatic.download();
+      this.snapshot.download();
       this.render();
     });
     save.disabled = last === null;

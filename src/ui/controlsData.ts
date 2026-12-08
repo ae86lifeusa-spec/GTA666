@@ -1,4 +1,4 @@
-/** Controls table shown in the pause menu (SYSTEM_PROMPT §18). Keys are display labels. */
+/** Controls table shown in the pause menu (the Leonida design spec §18). Keys are display labels. */
 export interface ControlRow {
   keys: string[];
   action: string;

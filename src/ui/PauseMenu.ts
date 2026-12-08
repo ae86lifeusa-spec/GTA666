@@ -8,6 +8,7 @@ import './menu.css';
 import { MenuNav } from './MenuNav';
 import './pause-menu.css';
 import { SettingsPanel } from './Settings';
+import { GAME_TITLE } from '../data/game';
 
 export interface PauseActions {
   resume(): void;
@@ -46,7 +47,7 @@ export class PauseMenu implements UiComponent {
     this.el = el('div', 'pause');
     this.el.hidden = true;
     const left = el('div', 'pause-left');
-    left.append(el('h1', 'menu-heading', 'Leonida'), el('div', 'menu-subheading', 'Paused'));
+    left.append(el('h1', 'menu-heading', GAME_TITLE), el('div', 'menu-subheading', 'Paused'));
     const buttons = el('div', 'pause-buttons');
     const items: HTMLButtonElement[] = [
       this.button(buttons, 'Resume', () => {

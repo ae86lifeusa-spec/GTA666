@@ -1,4 +1,4 @@
-# LEONIDA — Controls
+# God Theft Auto — Controls
 
 Click the game canvas once to lock the mouse. Press `Esc` to release it / open the pause menu.
 
@@ -44,4 +44,4 @@ Click the game canvas once to lock the mouse. Press `Esc` to release it / open t
 - Aim a gun at a pedestrian for 1.5 s: they drop cash.
 - Aim a gun at a store clerk (24/7, gas station, Waffle Hut): they fill a bag. Firing a shot speeds it up but makes noise. Grab the cash and leave — expect two stars.
 - Drive a stolen car into the chop shop marker at the Docks to sell it.
-- Drive into Vice Sprays with a wanted level to lose the cops ($1,000 per star).
+- Ride into the Cartwright with a wanted level to lose the guards (₪1,000 per star).

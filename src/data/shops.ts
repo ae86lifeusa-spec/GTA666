@@ -34,7 +34,7 @@ const SHOTGUN = 0.25;
 export const STORES: readonly StoreDef[] = [
   {
     id: 'gunstore',
-    name: 'Bullet Barn',
+    name: 'The Smithy',
     landmarkId: 'gunstore',
     kind: 'gun',
     registerCash: { min: 400, max: 800 },
@@ -45,9 +45,9 @@ export const STORES: readonly StoreDef[] = [
     hasInterior: true,
   },
   {
-    id: 'store_habana',
-    name: '24/7 Little Habana',
-    landmarkId: 'store_habana',
+    id: 'store_lowercity',
+    name: 'Market Stall — Lower City',
+    landmarkId: 'store_lowercity',
     kind: 'convenience',
     registerCash: { min: 200, max: 600 },
     clerkType: 'clerk',
@@ -57,9 +57,9 @@ export const STORES: readonly StoreDef[] = [
     hasInterior: true,
   },
   {
-    id: 'store_gellhorn',
-    name: '24/7 Gellhorn',
-    landmarkId: 'store_gellhorn',
+    id: 'store_goshen',
+    name: 'Market Stall — Goshen',
+    landmarkId: 'store_goshen',
     kind: 'convenience',
     registerCash: { min: 200, max: 600 },
     clerkType: 'clerk',
@@ -70,7 +70,7 @@ export const STORES: readonly StoreDef[] = [
   },
   {
     id: 'store_downtown',
-    name: '24/7 Downtown',
+    name: 'Market Stall — Jerusalem',
     landmarkId: 'store_downtown',
     kind: 'convenience',
     registerCash: { min: 300, max: 800 },
@@ -82,7 +82,7 @@ export const STORES: readonly StoreDef[] = [
   },
   {
     id: 'store_beach',
-    name: '24/7 Beach',
+    name: 'Market Stall — The Shore',
     landmarkId: 'store_beach',
     kind: 'convenience',
     registerCash: { min: 200, max: 600 },
@@ -106,7 +106,7 @@ export const STORES: readonly StoreDef[] = [
   },
   {
     id: 'waffle_hut',
-    name: 'Waffle Hut',
+    name: 'The Tavern',
     landmarkId: 'waffle_hut',
     kind: 'food',
     registerCash: { min: 200, max: 500 },
@@ -154,7 +154,7 @@ export const STORES: readonly StoreDef[] = [
   },
   {
     id: 'respray',
-    name: 'Vice Sprays',
+    name: 'The Cartwright',
     landmarkId: 'respray',
     kind: 'respray',
     registerCash: null,

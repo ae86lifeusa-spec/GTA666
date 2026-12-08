@@ -1,9 +1,9 @@
 /**
- * The six districts of Vice City, Leonida (SYSTEM_PROMPT §3). Rectangles are exact;
+ * The six districts of the Land (the Leonida design spec §3). Rectangles are exact;
  * +X is east, +Z is south, origin at the map center. Districts without a z range in
  * the spec use the natural neighbours' bounds.
  */
-export type DistrictId = 'viceBeach' | 'downtown' | 'littleHabana' | 'portGellhorn' | 'docks' | 'grassrivers';
+export type DistrictId = 'shore' | 'downtown' | 'lowerCity' | 'goshen' | 'docks' | 'wilderness';
 
 export type BuildingStyle = 'artDeco' | 'highRise' | 'mixedUse' | 'suburban' | 'industrial' | 'swamp';
 
@@ -42,7 +42,7 @@ export interface DistrictDef {
 
 export const DISTRICTS: readonly DistrictDef[] = [
   {
-    id: 'viceBeach',
+    id: 'shore',
     name: 'The Shore',
     rect: { x0: 500, z0: -650, x1: 900, z1: 650 },
     style: 'artDeco',
@@ -76,7 +76,7 @@ export const DISTRICTS: readonly DistrictDef[] = [
     mapColor: 0xb4b4ba,
   },
   {
-    id: 'littleHabana',
+    id: 'lowerCity',
     name: 'The Lower City',
     rect: { x0: -700, z0: -400, x1: -200, z1: 300 },
     style: 'mixedUse',
@@ -93,7 +93,7 @@ export const DISTRICTS: readonly DistrictDef[] = [
     mapColor: 0xd2c3a4,
   },
   {
-    id: 'portGellhorn',
+    id: 'goshen',
     name: 'Goshen',
     rect: { x0: -700, z0: -900, x1: 350, z1: -450 },
     style: 'suburban',
@@ -127,7 +127,7 @@ export const DISTRICTS: readonly DistrictDef[] = [
     mapColor: 0x9a9a94,
   },
   {
-    id: 'grassrivers',
+    id: 'wilderness',
     name: 'The Wilderness',
     rect: { x0: -1000, z0: -900, x1: -800, z1: 900 },
     style: 'swamp',

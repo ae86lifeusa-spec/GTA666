@@ -4,7 +4,7 @@ import { CharactersConfig } from '../../systems/characters/config';
 import { assert, assertClose, Suite, waitFor, waitFrames } from './util';
 
 interface CharState {
-  active: 'lucia' | 'jason';
+  active: 'delilah' | 'samson';
   charge: number;
   abilityActive: boolean;
   switching: boolean;
@@ -12,7 +12,7 @@ interface CharState {
 }
 
 /**
- * Dual-protagonist acceptance (docs/TEAM-PLAN.md Agent 10, SYSTEM_PROMPT §15).
+ * Dual-protagonist acceptance (docs/TEAM-PLAN.md Agent 10, the Leonida design spec §15).
  * Run: npm run smoke -- --systems=world,player,camera,ui,weapons,characters --name=characters --autotest=characters
  */
 export default async function characters(game: Game): Promise<void> {
@@ -25,44 +25,44 @@ export default async function characters(game: Game): Promise<void> {
   const errorsAtStart = game.debug.errors.length;
   const modeBefore = game.camera.mode;
 
-  if (peer.active !== 'lucia') {
-    await peer.switchTo('lucia');
+  if (peer.active !== 'delilah') {
+    await peer.switchTo('delilah');
     await waitFrames(game, 2);
   }
 
-  await suite.check('switch-to-jason', async () => {
+  await suite.check('switch-to-samson', async () => {
     const got = { switched: null as string | null };
     const off = game.events.on('character:switched', (e) => (got.switched = e.to));
     try {
       const before = { x: game.player.position.x, z: game.player.position.z };
-      await peer.switchTo('jason');
+      await peer.switchTo('samson');
       await waitFrames(game, 2);
-      assert(got.switched === 'jason', 'character:switched not emitted');
-      assert(peer.active === 'jason', `active() ${peer.active}`);
-      assert(game.state.activeCharacter === 'jason', `state.activeCharacter ${game.state.activeCharacter}`);
+      assert(got.switched === 'samson', 'character:switched not emitted');
+      assert(peer.active === 'samson', `active() ${peer.active}`);
+      assert(game.state.activeCharacter === 'samson', `state.activeCharacter ${game.state.activeCharacter}`);
       assert(game.camera.mode === modeBefore, `camera mode ${game.camera.mode}, expected ${modeBefore}`);
       assert(!state().switching, 'still switching');
       assert(!game.input.isBlocked, 'input blocker left behind');
       const rig = game.player.entity.rig;
-      assert(rig.palette.shirt === PED_PALETTES.jason.shirt, 'rig palette is not jason');
+      assert(rig.palette.shirt === PED_PALETTES.samson.shirt, 'rig palette is not samson');
       const stats = game.player.entity.stats;
-      assertClose(stats.recoilMultiplier, CharactersConfig.stats.jason.recoilMultiplier, 1e-6, 'recoil');
-      assertClose(stats.sprintMultiplier, CharactersConfig.stats.jason.sprintMultiplier, 1e-6, 'sprint');
+      assertClose(stats.recoilMultiplier, CharactersConfig.stats.samson.recoilMultiplier, 1e-6, 'recoil');
+      assertClose(stats.sprintMultiplier, CharactersConfig.stats.samson.sprintMultiplier, 1e-6, 'sprint');
       const p = game.player.position;
       const moved = Math.hypot(p.x - before.x, p.z - before.z);
-      assert(moved > 1, `player did not move to Jason's position (${moved.toFixed(1)} m)`);
+      assert(moved > 1, `player did not move to Samson's position (${moved.toFixed(1)} m)`);
     } finally {
       off();
     }
   });
 
-  await suite.check('switch-back-restores-lucia', async () => {
-    await peer.switchTo('lucia');
+  await suite.check('switch-back-restores-delilah', async () => {
+    await peer.switchTo('delilah');
     await waitFrames(game, 2);
-    assert(peer.active === 'lucia', 'not back on lucia');
+    assert(peer.active === 'delilah', 'not back on delilah');
     const rig = game.player.entity.rig;
-    assert(rig.palette.shirt === PED_PALETTES.lucia.shirt, 'rig palette is not lucia');
-    assertClose(game.player.entity.stats.sprintMultiplier, CharactersConfig.stats.lucia.sprintMultiplier, 1e-6, 'sprint');
+    assert(rig.palette.shirt === PED_PALETTES.delilah.shirt, 'rig palette is not delilah');
+    assertClose(game.player.entity.stats.sprintMultiplier, CharactersConfig.stats.delilah.sprintMultiplier, 1e-6, 'sprint');
     assert(game.camera.mode === modeBefore, `camera mode ${game.camera.mode}`);
   });
 

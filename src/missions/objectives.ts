@@ -5,7 +5,7 @@ import type { BlipKind } from '../core/GameState';
 import type { MissionContext, Objective, ObjectiveStatus } from './types';
 
 /**
- * Objective primitives (SYSTEM_PROMPT §14). Each factory returns a fresh object whose
+ * Objective primitives (the Leonida design spec §14). Each factory returns a fresh object whose
  * state is private to that mission attempt. `skip` is the debug fast-forward: it forces
  * the world into the done state (teleport, mount, clear) so `update` reports 'done'.
  */

@@ -1,4 +1,4 @@
-/** Tunables for the traffic system (SYSTEM_PROMPT §6). Units: meters, seconds, radians. */
+/** Tunables for the traffic system (the Leonida design spec §6). Units: meters, seconds, radians. */
 export const TrafficConfig = {
   /** Default number of driven cars kept alive around the player. */
   density: 25,

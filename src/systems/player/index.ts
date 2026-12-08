@@ -115,7 +115,7 @@ export class PlayerSystem implements GameSystem {
     if (cam) cam.setTarget(this.entity.cameraTarget);
   }
 
-  /** Kills the player immediately (used by BUSTED/debug). `reason` selects the respawn point. */
+  /** Kills the player immediately (used by SEIZED/debug). `reason` selects the respawn point. */
   kill(reason: 'wasted' | 'busted' = 'wasted'): void {
     this.entity.applyDamage({ amount: 1e6, type: 'fall' });
     this.pendingReason = reason;

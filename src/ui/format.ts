@@ -73,7 +73,7 @@ export function weaponLabel(id: string): string {
 const MARKUP_COLORS: Record<string, string> = { y: 'yellow', b: 'blue', g: 'green', r: 'red' };
 
 /**
- * Renders GTA-style `~y~word~y~` markup into `target` as colored spans. The text is
+ * Renders classic open-world `~y~word~y~` markup into `target` as colored spans. The text is
  * inserted with `textContent`, never `innerHTML`, so objective strings are safe.
  */
 export function renderMarkup(target: HTMLElement, text: string): void {
@@ -103,8 +103,8 @@ function span(text: string, color: string | null): Node {
 /** Stable hue from a name so a speaker keeps their color between lines. */
 export function nameColor(name: string): string {
   const key = name.trim().toLowerCase();
-  if (key === 'lucia') return 'var(--color-accent-pink)';
-  if (key === 'jason') return 'var(--color-accent-cyan)';
+  if (key === 'delilah') return 'var(--color-accent-pink)';
+  if (key === 'samson') return 'var(--color-accent-cyan)';
   let h = 0;
   for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
   return `hsl(${h % 360} 85% 68%)`;

@@ -4,6 +4,7 @@ import { el, setVisible, type UiComponent } from './dom';
 import './menu.css';
 import { MenuNav } from './MenuNav';
 import './title-screen.css';
+import { GAME_SUBTITLE, GAME_TITLE } from '../data/game';
 
 export interface TitleActions {
   newGame(): void;
@@ -11,7 +12,7 @@ export interface TitleActions {
 }
 
 /**
- * Boot screen. While shown the camera drifts over Vice Beach in cinematic mode and the
+ * Boot screen. While shown the camera drifts over the Shore in cinematic mode and the
  * simulation keeps running underneath; input is blocked by the UI system.
  */
 export class TitleScreen implements UiComponent {
@@ -26,7 +27,7 @@ export class TitleScreen implements UiComponent {
   ) {
     this.el = el('div', 'title');
     this.el.hidden = true;
-    this.el.append(el('div', 'title-logo', 'Leonida'), el('div', 'title-sub', 'Vice City, Leonida'));
+    this.el.append(el('div', 'title-logo', GAME_TITLE), el('div', 'title-sub', GAME_SUBTITLE));
     const buttons = el('div', 'title-buttons');
     const newGame = el('button', 'menu-button', 'New Game');
     newGame.addEventListener('click', () => actions.newGame());
@@ -38,7 +39,7 @@ export class TitleScreen implements UiComponent {
     const footer = el('div', 'title-footer');
     const left = el('span');
     left.append(key('W A S D'), 'Move  ', key('Mouse'), 'Look  ', key('F'), 'Enter vehicle  ', key('M'), 'Map  ', key('Esc'), 'Pause');
-    footer.append(left, el('span', undefined, 'Non-commercial fan project'));
+    footer.append(left, el('span', undefined, 'Built on Leonida (MIT)'));
     this.el.append(buttons, footer);
   }
 

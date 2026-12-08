@@ -94,7 +94,7 @@ export const Config = {
     deathDuration: 4,
     deathCashFraction: 0.1,
     deathCashMax: 5000,
-    /** Prison gate outside Leonida Penitentiary (mission 1 start). */
+    /** Prison gate outside Pharaoh's Prison (mission 1 start). */
     spawn: { x: -200, y: 0, z: -822, heading: Math.PI },
   },
 

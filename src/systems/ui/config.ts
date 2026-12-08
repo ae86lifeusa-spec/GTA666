@@ -77,7 +77,7 @@ export const UiConfig = {
     orbitSpeed: 0.04,
   },
   settings: {
-    storageKey: 'leonida.settings',
+    storageKey: 'godtheftauto.settings',
     sensitivityMin: 0.0008,
     sensitivityMax: 0.005,
   },

@@ -53,7 +53,7 @@ export class PlayerControl {
         return;
       }
       if (!player.isAlive) {
-        // Died in the seat (shot, BUSTED): Player.fixedUpdate skips the death timer while
+        // Died in the seat (shot, SEIZED): Player.fixedUpdate skips the death timer while
         // mounted, so leave the car now; the camera follows the on-foot target automatically.
         this.exitCurrent();
         return;

@@ -7,8 +7,8 @@ import { el, setText, toggleClass, type UiComponent } from './dom';
 
 const C = UiConfig.cards;
 const LABELS: Record<CardKind, string> = {
-  wasted: 'Wasted',
-  busted: 'Busted',
+  wasted: 'Damned',
+  busted: 'Seized',
   missionPassed: 'Mission Passed',
   missionFailed: 'Mission Failed',
   custom: '',
@@ -29,7 +29,7 @@ interface Active {
 }
 
 /**
- * WASTED / BUSTED / MISSION cards: letterbox bars, huge display text, world desaturated,
+ * DAMNED / SEIZED / MISSION cards: letterbox bars, huge display text, world desaturated,
  * simulation at quarter speed. `letterbox(on)` drives the bars alone for cutscenes.
  */
 export class Cards implements UiComponent {

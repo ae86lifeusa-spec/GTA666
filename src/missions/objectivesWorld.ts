@@ -1,6 +1,7 @@
 import type { IPed, V3 } from '../core/entities';
 import type { CutsceneDef, CutsceneSystem } from '../systems/cutscene';
 import { MissionsConfig } from '../systems/missions/config';
+import { formatCash } from '../ui/format';
 import { action, custom, horizontal, playerPos, TargetTracker } from './objectives';
 import type { MissionContext, Objective } from './types';
 
@@ -23,7 +24,7 @@ function warnOnce(key: string, message: string): void {
  * the objective arms on the first star and otherwise waits a short grace period outdoors
  * before accepting "no cops at all".
  */
-export function escapeWanted(text = 'Lose the ~y~cops~y~'): Objective {
+export function escapeWanted(text = 'Lose the ~y~guards~y~'): Objective {
   let armed = false;
   let calm = 0;
   return custom({
@@ -133,7 +134,7 @@ export function winAtCasino(amount: number, target: V3 | null, text: string): Ob
       ];
     },
     update(ctx) {
-      obj.text = `${text} ~y~$${Math.max(0, net).toLocaleString()} / $${amount.toLocaleString()}~y~`;
+      obj.text = `${text} ~y~${formatCash(Math.max(0, net))} / ${formatCash(amount)}~y~`;
       if (net >= amount) return 'done';
       const casino = ctx.game.casino;
       const cash = ctx.game.economy?.cash ?? Infinity;

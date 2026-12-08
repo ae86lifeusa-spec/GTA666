@@ -19,7 +19,7 @@ import { UiConfig } from './config';
 /** URL params that mean "a test or isolation run needs the game live immediately". */
 const NO_TITLE_PARAMS = ['notitle', 'systems', 'autotest', 'actions'];
 /** Set before a reload so the next boot skips the title and starts a fresh game. */
-const FRESH_START_KEY = 'leonida.freshStart';
+const FRESH_START_KEY = 'godtheftauto.freshStart';
 
 /**
  * Mounts every overlay under `#ui`, feeds them `game.state` each frame and owns the
@@ -121,12 +121,12 @@ export class UiSystem implements GameSystem, IUiPeer {
     this.offs.push(
       game.events.on('player:died', () => {
         // `Arrest.bust()` emits player:busted synchronously after `kill('busted')` → player:died;
-        // defer so the Busted card (and its sting) claims the slot and Wasted never flashes.
+        // defer so the Seized card (and its sting) claims the slot and Damned never flashes.
         queueMicrotask(() => {
-          if (this.cards.activeKind !== 'busted') void this.card('wasted', 'Wasted');
+          if (this.cards.activeKind !== 'busted') void this.card('wasted', 'Damned');
         });
       }),
-      game.events.on('player:busted', () => void this.card('busted', 'Busted')),
+      game.events.on('player:busted', () => void this.card('busted', 'Seized')),
       // Pausing releases the pointer, which releases Tab and closes the wheel while scale is 0;
       // the wheel cannot undo its slow-mo then, so drop it from the scale we restore on resume.
       game.events.on('weapon:wheelToggled', ({ open }) => {
@@ -352,9 +352,9 @@ export class UiSystem implements GameSystem, IUiPeer {
       this.card(asCardKind(kind), String(text ?? ''), seconds === undefined ? undefined : Number(seconds)),
     dialogue: (): Promise<void> =>
       this.dialogue.show([
-        { speaker: 'Lucia', text: 'You sure about this, Jason?' },
-        { speaker: 'Jason', text: "We're broke. Of course I'm sure." },
-        { speaker: 'Lucia', text: 'Fine. But we do it my way.' },
+        { speaker: 'Delilah', text: 'You sure about this, Samson?' },
+        { speaker: 'Samson', text: "We're broke. Of course I'm sure." },
+        { speaker: 'Delilah', text: 'Fine. But we do it my way.' },
       ]),
     objective: (text: unknown): void => this.setObjective(text === undefined || text === null || text === '' ? null : String(text)),
     progress: (fraction: unknown): void => {

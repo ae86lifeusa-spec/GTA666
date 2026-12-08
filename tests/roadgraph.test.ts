@@ -68,7 +68,7 @@ describe('RoadGraph builder on a small grid', () => {
   });
 });
 
-describe('Vice City road network', () => {
+describe('the Land road network', () => {
   const graph = buildRoadGraph(ROAD_LINES);
 
   it('is one connected component with lights at intersections', () => {

@@ -27,17 +27,17 @@ interface CharactersSave {
 }
 
 /**
- * Lucia/Jason switching (Q wheel + sky transition) and the adrenaline ability (Caps Lock).
+ * Delilah/Samson switching (Q wheel + sky transition) and the adrenaline ability (Caps Lock).
  * Only one Player entity exists: switching stores the leaving character's state and
  * re-dresses the entity for the other one.
  */
 export class CharacterSystem implements GameSystem, ICharactersPeer {
-  private current: CharacterId = 'lucia';
+  private current: CharacterId = 'delilah';
   private readonly states: Partial<Record<CharacterId, CharacterState>> = {};
   private charge = 1;
   private abilityTimer = 0;
   private abilityOwner: CharacterId | null = null;
-  private luciaBoost = false;
+  private delilahBoost = false;
   private switching = false;
   private wheel: CharacterWheel | null = null;
   private fx: AbilityFx | null = null;
@@ -52,7 +52,7 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
     this.game.state.abilityCharge = this.charge;
     this.offs.push(
       this.game.events.on('weapon:fired', (e) => {
-        if (this.luciaBoost && e.shooter === 'player') this.endLuciaBoost();
+        if (this.delilahBoost && e.shooter === 'player') this.endDelilahBoost();
       }),
     );
   }
@@ -152,9 +152,9 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
     game.audio.play('ability.activate');
     this.mountUi();
     this.fx?.start(this.current);
-    if (this.current === 'lucia') {
-      this.luciaBoost = true;
-      game.player.entity.stats.damageMultiplier = K.ability.luciaDamage;
+    if (this.current === 'delilah') {
+      this.delilahBoost = true;
+      game.player.entity.stats.damageMultiplier = K.ability.delilahDamage;
     }
     game.events.emit('ability:activated', { character: this.current });
     return true;
@@ -170,8 +170,8 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
     this.abilityOwner = null;
   }
 
-  private endLuciaBoost(): void {
-    this.luciaBoost = false;
+  private endDelilahBoost(): void {
+    this.delilahBoost = false;
     if (this.game.systems.has('player')) this.game.player.entity.stats.damageMultiplier = K.stats[this.current].damageMultiplier;
   }
 
@@ -209,7 +209,7 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
   private defaultState(id: CharacterId): CharacterState {
     const lm = LANDMARK_BY_ID[K.switch.defaultLandmark];
     const h = lm ? lm.doorHeading : 0;
-    const off = K.switch.defaultDoorOffset + (id === 'jason' ? 1.5 : 0);
+    const off = K.switch.defaultDoorOffset + (id === 'samson' ? 1.5 : 0);
     const position = lm ? { x: lm.door.x + Math.sin(h) * off, y: 0, z: lm.door.z + Math.cos(h) * off } : { x: 0, y: 0, z: 0 };
     return { position, heading: h + Math.PI, health: 100, armor: 0, weapons: { pistol: 60 }, current: 'pistol' };
   }
@@ -227,7 +227,7 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
     const stats = this.game.player.entity.stats;
     stats.sprintMultiplier = s.sprintMultiplier;
     stats.recoilMultiplier = s.recoilMultiplier;
-    stats.damageMultiplier = this.luciaBoost && id === 'lucia' ? K.ability.luciaDamage : s.damageMultiplier;
+    stats.damageMultiplier = this.delilahBoost && id === 'delilah' ? K.ability.delilahDamage : s.damageMultiplier;
   }
 
   /** No "clear inventory" API exists (see progress doc); weapons are only ever added. */
@@ -266,7 +266,7 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
 
   deserialize(data: unknown): void {
     const d = data as Partial<CharactersSave> | null;
-    if (!d || (d.active !== 'lucia' && d.active !== 'jason')) return;
+    if (!d || (d.active !== 'delilah' && d.active !== 'samson')) return;
     for (const id of CHARACTER_IDS) {
       const s = d.states?.[id];
       if (s && typeof s.heading === 'number') this.states[id] = s;
@@ -287,7 +287,7 @@ export class CharacterSystem implements GameSystem, ICharactersPeer {
   }
 
   debugActions = {
-    switch: (id: unknown): Promise<void> => this.switchTo(id === 'jason' ? 'jason' : 'lucia'),
+    switch: (id: unknown): Promise<void> => this.switchTo(id === 'samson' ? 'samson' : 'delilah'),
     ability: (): boolean => this.activateAbility(),
     charge: (value?: unknown): number => {
       if (value !== undefined) this.charge = Math.max(0, Math.min(1, Number(value)));

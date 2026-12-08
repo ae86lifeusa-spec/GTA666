@@ -18,7 +18,7 @@ interface WantedSave {
 }
 
 /**
- * Wanted level: crimes → stars, GTA-6-style `responding` / `active` / `searching`
+ * Wanted level: crimes → stars, six-star `responding` / `active` / `searching`
  * states driven by cop line of sight, search circle + evasion timer, hot scenes and a
  * slow-decaying heat profile. Publishes to `game.state.wanted` every frame; the police
  * system reads the level and drives units.

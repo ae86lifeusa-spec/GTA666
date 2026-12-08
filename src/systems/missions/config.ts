@@ -19,13 +19,13 @@ export const MissionsConfig = {
     seconds: 4,
     /** Card duration while the debug `complete` action drives a mission. */
     fastSeconds: 0.2,
-    /** Seconds after respawn before the MISSION FAILED card (lets WASTED finish). */
+    /** Seconds after respawn before the MISSION FAILED card (lets DAMNED finish). */
     afterRespawnDelay: 0.6,
   },
   casino: {
     /** Cash below this with zero chips counts as broke. */
     brokeCash: 100,
-    brokeTaunt: 'Dominic: "A tourist after all. Get out of my casino."',
+    brokeTaunt: 'Laban: "A tourist after all. Get out of my casino."',
   },
   /** Autostart the first mission this long after New Game (seconds). */
   newGameStartDelay: 1.5,

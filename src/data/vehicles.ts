@@ -2,7 +2,7 @@ import type { VehicleArchetypeId } from '../core/peers';
 import type { SoundId } from '../systems/audio/sounds';
 
 /**
- * Vehicle archetypes (SYSTEM_PROMPT §5). Every archetype is the same set of unit
+ * Vehicle archetypes (the Leonida design spec §5). Every archetype is the same set of unit
  * parts (see gfx/CarBuilder.ts) arranged by these dimensions, so adding one is a
  * data change. Handling numbers feed the arcade model in systems/vehicles/handling.ts.
  * Units: meters, seconds, kg, radians.
@@ -375,12 +375,12 @@ export function isVehicleArchetypeId(id: string): id is VehicleArchetypeId {
 
 /** Relative archetype weights for parked and traffic cars per district. */
 export const DISTRICT_VEHICLE_MIX: Record<string, Partial<Record<VehicleArchetypeId, number>>> = {
-  viceBeach: { sports: 0.32, muscle: 0.16, sedan: 0.24, suv: 0.1, taxi: 0.18, chariot: 0.08, donkey: 0.1 },
+  shore: { sports: 0.32, muscle: 0.16, sedan: 0.24, suv: 0.1, taxi: 0.18, chariot: 0.08, donkey: 0.1 },
   downtown: { sedan: 0.38, taxi: 0.26, suv: 0.14, sports: 0.1, van: 0.12, chariot: 0.15, donkey: 0.12 },
-  littleHabana: { sedan: 0.38, pickup: 0.2, van: 0.14, muscle: 0.12, taxi: 0.16, donkey: 0.15, chariot: 0.1 },
-  portGellhorn: { pickup: 0.36, van: 0.2, sedan: 0.26, suv: 0.18, donkey: 0.12, chariot: 0.08 },
+  lowerCity: { sedan: 0.38, pickup: 0.2, van: 0.14, muscle: 0.12, taxi: 0.16, donkey: 0.15, chariot: 0.1 },
+  goshen: { pickup: 0.36, van: 0.2, sedan: 0.26, suv: 0.18, donkey: 0.12, chariot: 0.08 },
   docks: { van: 0.36, pickup: 0.34, sedan: 0.2, suv: 0.1, donkey: 0.1, chariot: 0.06 },
-  grassrivers: { pickup: 0.6, van: 0.2, sedan: 0.2, donkey: 0.5, chariot: 0.2 },
+  wilderness: { pickup: 0.6, van: 0.2, sedan: 0.2, donkey: 0.5, chariot: 0.2 },
   default: { sedan: 0.45, suv: 0.15, pickup: 0.15, van: 0.1, taxi: 0.15, donkey: 0.1, chariot: 0.08 },
 };
 

@@ -18,7 +18,7 @@ export default async function weapons(game: Game): Promise<void> {
   const input = game.input;
   const events = game.events;
 
-  // Vice Beach sand strip: open ground, nothing between the camera and the targets.
+  // the Shore sand strip: open ground, nothing between the camera and the targets.
   const base = { x: 918, z: 120 };
   player.teleport({ x: base.x, y: 0, z: base.z }, Math.PI);
   game.camera.setOrbit(0, 0.05); // yaw 0 looks toward -Z

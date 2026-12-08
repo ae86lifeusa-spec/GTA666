@@ -54,8 +54,8 @@ export const PED_DIMS = {
 } as const;
 
 export const PED_PALETTES: Record<string, PedPalette> = {
-  lucia: { skin: 0xb9805a, hair: 0x1d1410, shirt: 0xf2f2f2, pants: 0x2c3444, shoes: 0x1a1a1a },
-  jason: { skin: 0xd9a77c, hair: 0x5a3b22, shirt: 0x274c8f, pants: 0x8b7355, shoes: 0x3a2a1a },
+  delilah: { skin: 0xb9805a, hair: 0x1d1410, shirt: 0xf2f2f2, pants: 0x2c3444, shoes: 0x1a1a1a },
+  samson: { skin: 0xd9a77c, hair: 0x5a3b22, shirt: 0x274c8f, pants: 0x8b7355, shoes: 0x3a2a1a },
   beachgoer: { skin: 0xe0b08a, hair: 0xd8b56b, shirt: 0xff6fa3, pants: 0x35e6ff, shoes: 0xfff0d0 },
   business: { skin: 0xc48b62, hair: 0x2a1c14, shirt: 0x1f1f2a, pants: 0x1a1a24, shoes: 0x101010 },
   worker: { skin: 0x8f5a3a, hair: 0x1a1210, shirt: 0xff8a1f, pants: 0x3a4a7a, shoes: 0x3a2a1a },

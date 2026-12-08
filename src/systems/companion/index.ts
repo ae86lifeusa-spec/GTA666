@@ -113,7 +113,7 @@ export class CompanionSystem implements GameSystem {
   }
 
   debugActions = {
-    summon: (who: unknown): boolean => this.summon(who === 'lucia' ? 'lucia' : 'jason') !== null,
+    summon: (who: unknown): boolean => this.summon(who === 'delilah' ? 'delilah' : 'samson') !== null,
     dismiss: (): void => this.dismiss(),
     state: (): { character: CharacterId | null; alive: boolean; downed: boolean; inVehicle: boolean; hp: number } => ({
       character: this.character,

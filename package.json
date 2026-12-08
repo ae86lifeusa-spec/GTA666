@@ -1,8 +1,8 @@
 {
-  "name": "leonida",
+  "name": "god-theft-auto",
   "private": true,
   "version": "0.1.0",
-  "description": "LEONIDA - a GTA VI-style open-world sandbox in Three.js (non-commercial fan project)",
+  "description": "God Theft Auto - an open-world action game set in biblical times, built on Leonida (MIT) with Three.js",
   "type": "module",
   "scripts": {
     "dev": "vite",

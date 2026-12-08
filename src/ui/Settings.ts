@@ -9,7 +9,7 @@ type BoolKey = 'aimAssist' | 'shadows';
 
 /**
  * Settings form for the pause menu. Every change applies immediately and is persisted
- * to `localStorage['leonida.settings']` so other systems can read it.
+ * to `localStorage['godtheftauto.settings']` so other systems can read it.
  */
 export class SettingsPanel {
   readonly el: HTMLElement;

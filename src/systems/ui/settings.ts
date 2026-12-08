@@ -3,7 +3,7 @@ import type { Game } from '../../core/Game';
 import { UiConfig } from './config';
 
 /**
- * Player settings persisted at `localStorage['leonida.settings']`. Other systems read
+ * Player settings persisted at `localStorage['godtheftauto.settings']`. Other systems read
  * `aimAssist` / `shadows` from here (or from storage) instead of owning their own copy.
  */
 export interface Settings {
