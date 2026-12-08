@@ -8,6 +8,21 @@ export const DIALOGUE = {
   // BIBLE VI: Mission 1 — The Burning Bush (Exodus 3). Wording follows the
   // design doc: the bush burns and is not consumed; you are called, not
   // chasing a score. No Bible verse is quoted on screen.
+  p1_start: [
+    { speaker: 'The Voice', text: 'In the beginning there was dust, and water rising from the ground.' },
+    { speaker: 'The Voice', text: 'Take the clay in both hands. Let us make man in our image.' },
+  ],
+  p1_breath: [
+    { speaker: 'The Voice', text: 'Now, the breath of life.' },
+    { speaker: 'Adam', text: '...I am.' },
+  ],
+  p2_start: [
+    { speaker: 'The Voice', text: 'A garden in Eden, eastward. Fill it as you will, Adam.' },
+  ],
+  p2_done: [
+    { speaker: 'Adam', text: 'The world beyond the gate is wide.' },
+    { speaker: 'The Voice', text: 'Go out. Generations will walk this road before your people stand at the sea.' },
+  ],
   ot1_start: [
     { speaker: 'Elder', text: 'The firstborn of Egypt are dead. Pharaoh says go. By morning he will say otherwise.' },
     { speaker: 'Moses', text: 'Then we go tonight. I need a staff, and we need horses.' },

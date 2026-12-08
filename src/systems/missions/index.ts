@@ -5,6 +5,7 @@ import { PRIORITY, type GameSystem, type SystemModule } from '../../core/System'
 import { MISSIONS } from '../../missions';
 import type { MissionDef } from '../../missions/types';
 import { RetryPrompt } from '../../ui/missions/RetryPrompt';
+import { formatCash } from '../../ui/format';
 import { MissionsConfig } from './config';
 import { ContactMarkers } from './Markers';
 import { MissionRun, type RunStatus } from './Runner';
@@ -162,8 +163,11 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     game.state.stats.missionsPassed = (game.state.stats.missionsPassed ?? 0) + 1;
     game.events.emit('mission:passed', { id: run.def.id, reward });
     game.save.save();
-    await game.ui?.card('missionPassed', reward > 0 ? `+$${reward.toLocaleString()}` : 'Mission Passed', this.cardSeconds);
+    await game.ui?.card('missionPassed', reward > 0 ? `+${formatCash(reward)}` : 'Mission Passed', this.cardSeconds);
     this.refreshMarkers();
+    // The prologue plays as one run: chain straight into the next part (not during debug runs).
+    const next = run.def.next;
+    if (next && !run.fast && !this.active && this.defs.has(next)) this.start(next);
   }
 
   private async onFailed(run: MissionRun): Promise<void> {
@@ -215,7 +219,7 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     this.retry?.update();
     if (this.newGameTimer >= 0) {
       this.newGameTimer -= realDt;
-      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active) this.start('ot1');
+      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active) this.start('p1');
     }
     this.markerTick -= realDt;
     if (this.markerTick <= 0) {

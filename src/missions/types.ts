@@ -47,6 +47,8 @@ export interface MissionDef {
   unlockedAfter?: string;
   reward: number;
   repeatable: boolean;
+  /** Mission that starts by itself right after this one passes (the prologue chain). */
+  next?: string;
   /** Builds the objective list for one attempt; spawns may happen inside `action(...)` objectives. */
   build(ctx: MissionContext): Objective[];
 }
