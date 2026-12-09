@@ -26,6 +26,9 @@ const FRESH_START_KEY = 'godtheftauto.freshStart';
  * Mounts every overlay under `#ui`, feeds them `game.state` each frame and owns the
  * modal stack (title → pause → full map). Implements `IUiPeer` for other systems.
  */
+
+/** Unlocked pointerlockchange events this soon after a lock request are ignored. */
+const UNLOCK_GRACE_MS = 600;
 export class UiSystem implements GameSystem, IUiPeer {
   private root!: HTMLElement;
   private readonly components: UiComponent[] = [];
@@ -51,6 +54,8 @@ export class UiSystem implements GameSystem, IUiPeer {
    * pointer lock (our pause trigger) and deliver the Esc keydown, which would resume at once.
    */
   private escGrace = 0;
+  /** When we last asked for pointer lock (ms); unlock events right after are not a pause. */
+  private relockAt = -Infinity;
   private readonly offs: (() => void)[] = [];
   readonly dialogue: IUiPeer['dialogue'];
 
@@ -264,6 +269,9 @@ export class UiSystem implements GameSystem, IUiPeer {
   /** Only called from click/Enter handlers: the browser needs a user gesture to grant pointer lock. */
   private lockPointer(): void {
     if (this.game.input.pointerLocked || this.isModal) return;
+    // Resume asks for the lock more than once (button handler, canvas mousedown); Chrome answers
+    // with a brief unlocked pointerlockchange that used to re-open the pause menu at once.
+    this.relockAt = performance.now();
     try {
       void Promise.resolve(this.game.canvas.requestPointerLock()).catch(() => {});
     } catch {
@@ -299,6 +307,7 @@ export class UiSystem implements GameSystem, IUiPeer {
       this.game.input.unlockRequested = false;
       return;
     }
+    if (performance.now() - this.relockAt < UNLOCK_GRACE_MS) return;
     if (this.game.ready && !this.isModal) this.pause();
   };
 
