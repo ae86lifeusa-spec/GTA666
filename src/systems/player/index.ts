@@ -109,8 +109,8 @@ export class PlayerSystem implements GameSystem {
     if (cam && target) cam.setTarget(target);
   }
 
-  dismount(position: V3): void {
-    this.entity.dismount(position);
+  dismount(position: V3, heading?: number): void {
+    this.entity.dismount(position, heading);
     const cam = this.game.systems.has('camera') ? this.game.camera : undefined;
     if (cam) cam.setTarget(this.entity.cameraTarget);
   }

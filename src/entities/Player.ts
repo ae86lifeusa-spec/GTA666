@@ -326,13 +326,14 @@ export class Player implements Entity, IDamageable {
     this.game.events.emit('player:mounted', { vehicle, seat });
   }
 
-  dismount(position: V3): void {
+  /** Leaves the vehicle at `position`, facing `heading` when given (the way the ride was facing). */
+  dismount(position: V3, heading?: number): void {
     if (!this.mounted) return;
     this.mounted = null;
     this.collider.setEnabled(true);
     this.object3d.visible = true;
     this.object3d.quaternion.identity();
-    this.teleport(position);
+    this.teleport(position, heading);
     this.game.events.emit('player:dismounted', { position: { x: position.x, y: position.y, z: position.z } });
   }
 

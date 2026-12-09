@@ -31,6 +31,12 @@ export const VehicleConfig = {
     cancelDistance: 5,
     /** Door offset outward from the body side. */
     doorOutset: 0.9,
+    /**
+     * After getting in or out, the enter/exit key is ignored this long. One press can be seen by
+     * several fixed steps in a frame (and gamepad X sends two keys), which used to exit and then
+     * re-enter the cart straight away.
+     */
+    toggleCooldown: 0.4,
   },
 
   physics: {

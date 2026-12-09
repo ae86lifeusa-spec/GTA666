@@ -27,6 +27,10 @@ export class PlayerControl {
   private promptShown = false;
   private readonly stateInfo = { id: 'sedan', speedKmh: 0, health: 0 };
   private readonly door = new Vector3();
+  private readonly probe = new Vector3();
+  private readonly rayDir = new Vector3();
+  /** Seconds left during which the enter/exit key is ignored (see interaction.toggleCooldown). */
+  private toggleCooldown = 0;
 
   constructor(
     private readonly game: Game,
@@ -44,6 +48,8 @@ export class PlayerControl {
     if (!g.systems.has('player')) return;
     const player = g.player;
     const input = g.input;
+    if (this.toggleCooldown > 0) this.toggleCooldown -= dt;
+    const togglePressed = this.toggleCooldown <= 0 && input.wasPressed('KeyF');
 
     if (this.vehicle) {
       const v = this.vehicle;
@@ -68,7 +74,7 @@ export class PlayerControl {
       if (!blocked && input.wasPressed('KeyH')) this.honk(v);
       if (!blocked && input.wasPressed('KeyL')) v.lightsOverride = !v.state.lightsOn;
       // KeyC (camera distance cycle) is intentionally a no-op: the camera exposes no distance API yet.
-      if (!blocked && input.wasPressed('KeyF')) this.exitCurrent();
+      if (!blocked && togglePressed) this.exitCurrent();
       return;
     }
 
@@ -96,7 +102,7 @@ export class PlayerControl {
     }
     const carjack = target.driver !== null || target.driverEntity !== null;
     this.setPrompt(`${carjack ? 'Steal' : 'Enter'} ${target.archetype.name}`);
-    if (input.wasPressed('KeyF')) this.beginEnter(target, carjack);
+    if (togglePressed) this.beginEnter(target, carjack);
   }
 
   private tickPending(dt: number): void {
@@ -135,6 +141,7 @@ export class PlayerControl {
     if (seat < 0) return;
     g.player.mount(v, seat);
     this.vehicle = v;
+    this.toggleCooldown = I.toggleCooldown;
     g.audio.play('vehicle.door.close', { position: door });
     g.audio.play('vehicle.engine.start', { position: v.position });
   }
@@ -154,12 +161,52 @@ export class PlayerControl {
     if (!v || !this.game.systems.has('player')) return;
     const g = this.game;
     const speed = v.state.speedMs;
-    const door = v.seatDoorPosition(0, this.door);
+    const door = this.exitSpot(v, this.door);
     v.exit(g.player.entity);
-    g.player.dismount(door);
+    g.player.dismount(door, v.heading);
     g.audio.play('vehicle.door.open', { position: door });
     this.vehicle = null;
+    this.toggleCooldown = I.toggleCooldown;
     if (speed > I.exitDamageSpeed) g.player.applyDamage({ amount: speed * I.exitDamagePerMs, type: 'fall', source: v });
+  }
+
+  /**
+   * Where to put the player on exit: the driver's side if it is clear, else the other side,
+   * then behind, then in front. A spot is clear when a ray from the seat to it hits nothing
+   * but the vehicle itself, so the player never lands inside a wall, another cart or a stall.
+   */
+  private exitSpot(v: Vehicle, out: Vector3): Vector3 {
+    const a = v.archetype;
+    const h = v.heading;
+    const sin = Math.sin(h);
+    const cos = Math.cos(h);
+    const side = a.dims.width / 2 + I.doorOutset;
+    const end = a.dims.length / 2 + I.doorOutset;
+    // Local (x right, z forward) candidates, in order of preference.
+    const candidates: [number, number][] = [
+      [-side, 0.3],
+      [side, 0.3],
+      [0, -end],
+      [0, end],
+    ];
+    const physics = this.game.physics;
+    const eyeY = v.position.y + 0.9;
+    for (const [lx, lz] of candidates) {
+      // Local +X is the vehicle's right; rotate by heading (0 faces +Z).
+      const wx = v.position.x + lx * cos + lz * sin;
+      const wz = v.position.z - lx * sin + lz * cos;
+      this.probe.set(v.position.x, eyeY, v.position.z);
+      this.rayDir.set(wx - v.position.x, 0, wz - v.position.z);
+      const dist = this.rayDir.length();
+      if (dist < 1e-3) continue;
+      this.rayDir.divideScalar(dist);
+      const hit = physics.raycast(this.probe, this.rayDir, dist + 0.4, { exclude: v });
+      if (hit) continue;
+      const ground = physics.groundHeightAt(wx, wz, eyeY + 1, 4);
+      out.set(wx, (ground ?? v.position.y) + 0.05, wz);
+      return out;
+    }
+    return v.seatDoorPosition(0, out);
   }
 
   /** Called by the system when a vehicle is despawned while the player is inside it. */
