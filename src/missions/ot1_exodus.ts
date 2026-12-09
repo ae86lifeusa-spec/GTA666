@@ -15,8 +15,8 @@ const WOOD_AREA = { x: -420, y: 0, z: -700 };
 const GUARD_COUNT = 4;
 const HORSE_COUNT = 3;
 const CROSSING_SECONDS = 60;
-const WANTED_AFTER_THEFT = 2;
-const WANTED_AT_SHORE = 3;
+const WANTED_AFTER_THEFT = 3;
+const WANTED_AT_SHORE = 5;
 
 /**
  * Old Testament 1 — The Exodus (Exodus 12–14). The opening mission.
