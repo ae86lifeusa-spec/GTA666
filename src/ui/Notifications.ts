@@ -48,7 +48,13 @@ export class Notifications implements UiComponent {
     // Two frames so the initial transform is committed before the class flips (CSS transition).
     requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('in')));
     this.entries.push({ el: node, ttl: N.seconds, fading: false });
-    while (this.entries.length > N.max) this.retire(this.entries[0]);
+    // Retire the oldest live entries past the cap. Fading ones are already on their way out;
+    // looping on entries[0] alone would spin forever once it is fading.
+    let live = this.entries.filter((e) => !e.fading);
+    while (live.length > N.max) {
+      this.retire(live[0]);
+      live = live.slice(1);
+    }
     this.game.audio.play(kind === 'money' ? 'ui.notification.money' : 'ui.notification');
   }
 

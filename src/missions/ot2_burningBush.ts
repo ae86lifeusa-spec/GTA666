@@ -65,7 +65,7 @@ export const ot2BurningBush: MissionDef = {
           return Math.hypot(dx, dz) <= 5 ? 'done' : 'running';
         },
         skip(c) {
-          teleportPlayer(c, { x: bush.x, y: bush.y, z: bush.z - 6 });
+          teleportPlayer(c, { x: bush.x, y: bush.y, z: bush.z - 3 });
         },
       }),
       cutscene(scene),
