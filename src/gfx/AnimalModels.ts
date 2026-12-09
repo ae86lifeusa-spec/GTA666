@@ -5,6 +5,7 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 /**
  * Rideable animals drawn with real animated models instead of car boxes.
  * Models: Quaternius "Ultimate Animated Animals" (CC0), trimmed to Idle/Walk/Gallop/Death.
+ * Stored as single-file glTF named .json (buffer embedded) so static hosts that refuse .glb still serve them.
  * See public/models/animals/LICENSE-Quaternius.txt.
  */
 export type AnimalKind = 'horse' | 'donkey';
@@ -69,7 +70,7 @@ export function loadAnimalModels(): Promise<void> {
   loading = Promise.all(
     ANIMAL_KINDS.map(async (kind) => {
       try {
-        const gltf = await loader.loadAsync(`${base}models/animals/${kind}.glb`);
+        const gltf = await loader.loadAsync(`${base}models/animals/${kind}.json`);
         const scene = gltf.scene;
         scene.traverse((o) => {
           o.castShadow = true;
