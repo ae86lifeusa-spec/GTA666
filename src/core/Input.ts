@@ -1,4 +1,5 @@
 import type { V3 } from './entities';
+import { GamepadReader, type PadFrame } from './Gamepad';
 
 /**
  * Keyboard/mouse state with pointer lock, plus a scripted layer used by autotests.
@@ -28,6 +29,16 @@ export class Input {
   private scriptedFire = false;
   private scriptedMouseWorld: V3 | null = null;
   private readonly blockers = new Set<string>();
+
+  /** Gamepad layer: button codes merge into `isDown`, sticks into `moveAxis` and the look delta. */
+  private readonly gamepad = new GamepadReader();
+  private readonly pad: PadFrame = { codes: new Set(), moveX: 0, moveY: 0, lookX: 0, lookY: 0, l2: 0, r2: 0 };
+  private readonly padPrev = new Set<string>();
+  private lastPollMs = performance.now();
+  /** On-screen touch controls (phones, tablets): held codes and the virtual stick. */
+  readonly touch = { codes: new Set<string>(), moveX: 0, moveY: 0 };
+  /** Set by the game loop each frame: R2/L2 drive throttle/brake while riding. */
+  mounted = false;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.bind();
@@ -87,6 +98,7 @@ export class Input {
 
   isDown(code: string): boolean {
     if (this.down.has(code)) return true;
+    if (this.pad.codes.has(code)) return true;
     const until = this.scripted.get(code);
     return until !== undefined && until > performance.now();
   }
@@ -108,6 +120,11 @@ export class Input {
     if (this.isDown('KeyS')) y -= 1;
     if (this.isDown('KeyD')) x += 1;
     if (this.isDown('KeyA')) x -= 1;
+    // Analog stick wins over the digital codes it also produces.
+    if (this.pad.moveX !== 0 || this.pad.moveY !== 0) {
+      x = this.pad.moveX;
+      y = this.pad.moveY;
+    }
     out.x = x;
     out.y = y;
     return out;
@@ -119,6 +136,24 @@ export class Input {
 
   get fire(): boolean {
     return this.scriptedFire || this.isDown('Mouse0');
+  }
+
+  /** True while a gamepad is connected. */
+  get padConnected(): boolean {
+    return this.gamepad.connected;
+  }
+
+  /** Analog riding controls from the pad (0 when no pad): R2 throttle, L2 brake, left stick steer. */
+  get padThrottle(): number {
+    return this.mounted ? this.pad.r2 : 0;
+  }
+
+  get padBrake(): number {
+    return this.mounted ? this.pad.l2 : 0;
+  }
+
+  get padSteer(): number {
+    return this.pad.moveX;
   }
 
   /** World-space aim point injected by autotests; null when real mouse aim applies. */
@@ -196,6 +231,7 @@ export class Input {
   /** Promote scripted key transitions into pressed/released edges. */
   beginFrame(): void {
     const now = performance.now();
+    this.pollGamepad(now);
     for (const [code, until] of this.scripted) {
       if (until <= now) {
         this.scripted.delete(code);
@@ -211,6 +247,30 @@ export class Input {
         this.releasedThisFrame.add(code);
         this.scriptedPrev.delete(code);
       }
+    }
+  }
+
+  private pollGamepad(now: number): void {
+    const dt = Math.min(0.1, Math.max(0, (now - this.lastPollMs) / 1000));
+    this.lastPollMs = now;
+    this.gamepad.read(now, dt, this.mounted, this.pad);
+    for (const code of this.touch.codes) this.pad.codes.add(code);
+    if (this.pad.moveX === 0 && this.pad.moveY === 0 && (this.touch.moveX !== 0 || this.touch.moveY !== 0)) {
+      this.pad.moveX = this.touch.moveX;
+      this.pad.moveY = this.touch.moveY;
+      if (this.touch.moveY > 0.5) this.pad.codes.add('KeyW');
+      if (this.touch.moveY < -0.5) this.pad.codes.add('KeyS');
+      if (this.touch.moveX > 0.5) this.pad.codes.add('KeyD');
+      if (this.touch.moveX < -0.5) this.pad.codes.add('KeyA');
+    }
+    if (!this.enabled) this.pad.codes.clear();
+    for (const code of this.pad.codes) if (!this.padPrev.has(code) && !this.down.has(code)) this.pressedThisFrame.add(code);
+    for (const code of this.padPrev) if (!this.pad.codes.has(code) && !this.down.has(code)) this.releasedThisFrame.add(code);
+    this.padPrev.clear();
+    for (const code of this.pad.codes) this.padPrev.add(code);
+    if (this.enabled) {
+      this.mouseDeltaX += this.pad.lookX;
+      this.mouseDeltaY += this.pad.lookY;
     }
   }
 
