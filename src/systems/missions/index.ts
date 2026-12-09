@@ -2,6 +2,7 @@ import type { V3 } from '../../core/entities';
 import type { Game } from '../../core/Game';
 import type { IMissionsPeer, MissionSummary } from '../../core/peers';
 import { PRIORITY, type GameSystem, type SystemModule } from '../../core/System';
+import { DISTRICTS, rectContains } from '../../data/districts';
 import { MISSIONS } from '../../missions';
 import type { MissionDef } from '../../missions/types';
 import { RetryPrompt } from '../../ui/missions/RetryPrompt';
@@ -37,6 +38,9 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
   private cardSeconds: number = MissionsConfig.cards.seconds;
   private unlockAllFlag = false;
   private newGameTimer = -1;
+  /** Street encounters only fire in real play (new game or loaded save), never in scripted runs. */
+  private encountersArmed = false;
+  private encounterTimer = -1;
   /** Marker distance check runs on a short cadence; it is not frame-critical. */
   private markerTick = 0;
   private readonly ordered: MissionDef[] = [];
@@ -52,9 +56,13 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     this.markers = new ContactMarkers(this.game.worldRoot, () => this.game.navigation);
     this.offs.push(
       this.game.events.on('ui:newGame', () => {
+        this.encountersArmed = true;
         if (this.done.size === 0 && !this.run) this.newGameTimer = MissionsConfig.newGameStartDelay;
       }),
-      this.game.events.on('save:loaded', () => this.refreshMarkers()),
+      this.game.events.on('save:loaded', () => {
+        this.encountersArmed = true;
+        this.refreshMarkers();
+      }),
     );
     this.refreshMarkers();
   }
@@ -215,8 +223,11 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     this.retry?.update();
     if (this.newGameTimer >= 0) {
       this.newGameTimer -= realDt;
-      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active) this.start('ot1');
+      const first = this.ordered[0];
+      // A street-encounter opener starts on its own; only marker missions are forced here.
+      if (this.newGameTimer < 0 && this.done.size === 0 && !this.active && first && !first.encounter) this.start(first.id);
     }
+    this.updateEncounters(realDt);
     this.markerTick -= realDt;
     if (this.markerTick <= 0) {
       this.markerTick = 0.1;
@@ -226,6 +237,39 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
       const id = this.game.systems.has('player') ? this.markers.at(this.game.player.position) : null;
       if (id) this.start(id);
     }
+  }
+
+  /** Counts down to the next available street encounter and starts it where it can play. */
+  private updateEncounters(dt: number): void {
+    if (!this.encountersArmed || this.active) return;
+    const def = this.ordered.find((d) => d.encounter && (d.repeatable || !this.done.has(d.id)) && this.isUnlockedForReal(d));
+    if (!def || !def.encounter) {
+      this.encounterTimer = -1;
+      return;
+    }
+    if (this.encounterTimer < 0) {
+      const { minDelay, maxDelay } = def.encounter;
+      this.encounterTimer = minDelay + Math.random() * Math.max(0, maxDelay - minDelay);
+      return;
+    }
+    if (!this.encounterCanPlay(def)) return;
+    this.encounterTimer -= dt;
+    if (this.encounterTimer > 0) return;
+    this.encounterTimer = -1;
+    this.start(def.id);
+  }
+
+  private isUnlockedForReal(def: MissionDef): boolean {
+    return !def.unlockedAfter || this.done.has(def.unlockedAfter);
+  }
+
+  private encounterCanPlay(def: MissionDef): boolean {
+    const game = this.game;
+    if (!game.systems.has('player') || game.state.interior || game.input.isBlocked || (game.ui?.isModal ?? false)) return false;
+    if (game.vehicles?.playerVehicle) return false;
+    const p = game.player.position;
+    const blocked = def.encounter?.notIn ?? [];
+    return !DISTRICTS.some((d) => blocked.includes(d.id) && rectContains(d.rect, p.x, p.z));
   }
 
   private checkMarkers(): void {
@@ -284,7 +328,7 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
   private refreshMarkers(): void {
     if (!this.markers) return;
     const wanted = new Set<string>();
-    if (!this.active) for (const def of this.ordered) if (this.isAvailable(def)) wanted.add(def.id);
+    if (!this.active) for (const def of this.ordered) if (!def.encounter && this.isAvailable(def)) wanted.add(def.id);
     for (const def of this.ordered) {
       if (wanted.has(def.id) && !this.markers.has(def.id)) {
         const ground = this.game.physics.groundHeightAt(def.position.x, def.position.z) ?? def.position.y;
@@ -377,7 +421,14 @@ export class MissionSystem implements GameSystem, IMissionsPeer {
     retryVisible: (): boolean => this.retry?.visible ?? false,
     objective: (): { text: string; index: number; count: number; target: V3 | null } | null =>
       this.run ? { text: this.run.text, index: this.run.objectiveIndex, count: this.run.objectiveCount, target: this.run.target() } : null,
+    /** Arms street encounters and makes the next one fire as soon as it can play. */
+    encounterNow: (): void => {
+      this.encountersArmed = true;
+      this.encounterTimer = 0.01;
+    },
     reset: (): void => {
+      this.encountersArmed = false;
+      this.encounterTimer = -1;
       this.run?.abort();
       this.done.clear();
       this.endRun();
