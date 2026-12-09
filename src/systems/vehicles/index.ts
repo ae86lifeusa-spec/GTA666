@@ -198,7 +198,7 @@ export class VehicleSystem implements GameSystem, IVehiclesPeer {
       if (v.position.distanceToSquared(cam) < r2) this.renderer.write(v, night, t);
       else this.renderer.hide(v.slot);
     }
-    this.renderer.commit();
+    this.renderer.commit(t);
     const listener = this.game.systems.has('player') ? this.game.player.position : cam;
     this.audio.update(live, listener);
     this.control.update();
