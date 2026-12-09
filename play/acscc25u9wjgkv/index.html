@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>God Theft Auto</title>
+<link rel="icon" href="data:," />
+<style>
+#gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#08090d;color:#f2f2f2;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;text-align:center}
+#gate h1{font:52px Impact,"Arial Narrow",sans-serif;letter-spacing:2px;margin:0;color:#e8c66a}
+#gate .sub{color:#a6a6b0;margin:4px 0 22px;font-size:14px}
+#gate form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#gate input{font:20px "SF Mono",Menlo,Consolas,monospace;letter-spacing:2px;text-transform:uppercase;padding:10px 14px;width:220px;border-radius:6px;border:1px solid #444;background:#111;color:#fff;text-align:center}
+#gate button{font:bold 18px "Helvetica Neue",Arial,sans-serif;padding:10px 22px;border-radius:6px;border:0;background:#e8c66a;color:#111;cursor:pointer}
+#gate button:disabled{opacity:.5}
+#gate .msg{min-height:24px;margin-top:14px;color:#ff6b6b;font-size:14px}
+#gate .fine{color:#6c6c78;font-size:12px;margin-top:26px;max-width:440px;padding:0 20px}
+</style>
+</head>
+<body>
+<div id="gate"><div>
+  <h1>GOD THEFT AUTO</h1>
+  <div class="sub">Test build 2026-12-09 (9dde15d) · Rated M (Mature 17+)</div>
+  <form id="f" autocomplete="off">
+    <input id="c" placeholder="ACCESS CODE" aria-label="Access code" autocapitalize="characters" spellcheck="false" />
+    <button id="b" type="submit">PLAY</button>
+  </form>
+  <div class="msg" id="m"></div>
+  <div class="fine">Private test build, not for distribution. Best on desktop Chrome, Edge or Safari, with a PlayStation controller or keyboard and mouse. Phones and tablets use on-screen touch controls.</div>
+</div></div>
+<script>
+(function(){
+  var KEY = 'gta-code-acscc25u9wjgkv';
+  var f = document.getElementById('f'), c = document.getElementById('c'), b = document.getElementById('b'), m = document.getElementById('m');
+  function norm(s){ return s.toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  async function unlock(code){
+    if (!window.crypto || !crypto.subtle || typeof DecompressionStream === 'undefined') { m.textContent = 'This browser is too old to run the build. Please use a current Chrome, Edge or Safari.'; return; }
+    b.disabled = true; m.style.color = '#a6a6b0'; m.textContent = 'Checking code…';
+    try {
+      var res = await fetch('payload.bin', { cache: 'no-store' });
+      if (!res.ok) throw new Error('gone');
+      var buf = new Uint8Array(await res.arrayBuffer());
+      var salt = buf.slice(0,16), iv = buf.slice(16,28), ct = buf.slice(28);
+      var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(code)), 'PBKDF2', false, ['deriveKey']);
+      var key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:salt, iterations:300000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+      var gz;
+      try { gz = await crypto.subtle.decrypt({ name:'AES-GCM', iv:iv }, key, ct); }
+      catch (e) { m.style.color = '#ff6b6b'; m.textContent = 'Wrong or expired access code.'; b.disabled = false; try{sessionStorage.removeItem(KEY);}catch(_){} return; }
+      m.textContent = 'Loading the world…';
+      var text = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      var app = JSON.parse(text);
+      try { sessionStorage.setItem(KEY, code); } catch(_){}
+      start(app);
+    } catch (e) { m.style.color = '#ff6b6b'; m.textContent = 'This build link has expired. Ask for the current link and code.'; b.disabled = false; }
+  }
+  function start(app){
+    var models = app.models || {};
+    var realFetch = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      try {
+        var u = new URL(typeof input === 'string' ? input : input.url, location.href);
+        var mm = u.pathname.match(/models\/animals\/([\w-]+\.json)$/);
+        if (mm && models[mm[1]]) return Promise.resolve(new Response(models[mm[1]], { status:200, headers:{ 'Content-Type':'application/json' } }));
+      } catch(_){}
+      return realFetch(input, init);
+    };
+    var st = document.createElement('style'); st.textContent = app.css; document.head.appendChild(st);
+    document.getElementById('gate').remove();
+    document.body.insertAdjacentHTML('afterbegin', app.body);
+    var s = document.createElement('script'); s.type = 'module'; s.textContent = app.js; document.body.appendChild(s);
+  }
+  f.addEventListener('submit', function(e){ e.preventDefault(); if (c.value.trim()) unlock(c.value); });
+  try { var saved = sessionStorage.getItem(KEY); if (saved) { c.value = saved; unlock(saved); } } catch(_){}
+  setTimeout(function(){ c.focus(); }, 50);
+})();
+</script>
+</body>
+</html>
