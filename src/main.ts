@@ -1,3 +1,4 @@
+import './core/storageShim';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { Game } from './core/Game';
 

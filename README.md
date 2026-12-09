@@ -11,6 +11,9 @@ Everything (buildings, carts, people, audio) is generated from code; there are n
 Built on [Leonida](https://github.com/bridge-mind/leonida) by BridgeMind, released under the MIT License (see
 [LICENSE](LICENSE)). This project is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
+Horse and donkey models: "Ultimate Animated Animals" by [Quaternius](https://quaternius.com), CC0 1.0 (see
+[public/models/animals/LICENSE-Quaternius.txt](public/models/animals/LICENSE-Quaternius.txt)).
+
 ## Run it
 
 ```bash

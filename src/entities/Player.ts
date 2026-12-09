@@ -11,7 +11,21 @@ import {
   type V3,
 } from '../core/entities';
 import type { Game } from '../core/Game';
-import { animatePed, buildPed, PED_PALETTES, type PedPose, type PedRig } from '../gfx/PedBuilder';
+import { animatePed, buildPed, PED_DIMS, PED_PALETTES, type PedPose, type PedRig } from '../gfx/PedBuilder';
+
+/** What syncRider reads from a mounted vehicle (duck-typed so Player needn't import Vehicle). */
+interface RideableLike {
+  archetypeId?: string;
+  archetype?: { dims: { length: number; height: number } };
+  position: Vector3;
+  quaternion?: Quaternion;
+}
+
+/** Saddle position as fractions of the animal's height (y) and length (z, + = towards the head). */
+const RIDER_SEAT = {
+  horse: { y: 0.62, z: 0.02 },
+  donkey: { y: 0.6, z: 0.0 },
+} as const;
 import { Groups, interactionGroups } from '../physics/Physics';
 
 export interface PlayerMoveInput {
@@ -70,6 +84,7 @@ export class Player implements Entity, IDamageable {
   private readonly desired = new Vector3();
   private readonly tmp = new Vector3();
   private readonly wantVel = new Vector3();
+  private readonly riderOffset = new Vector3();
   private readonly pose: PedPose = { phase: 0, speed01: 0, aiming: false, handsUp: false, fallen: 0 };
   private jumpHeld = false;
   private readonly quat = new Quaternion();
@@ -210,6 +225,7 @@ export class Player implements Entity, IDamageable {
   private syncVisual(alpha: number): void {
     if (this.mounted) {
       this.position.copy(this.mounted.vehicle.position);
+      this.syncRider(this.mounted.vehicle);
       return;
     }
     this.position.lerpVectors(this.prevPos, this.currPos, alpha);
@@ -220,6 +236,31 @@ export class Player implements Entity, IDamageable {
     this.pose.aiming = this.aiming && this.isAlive;
     this.pose.fallen = this.isAlive ? 0 : Math.min(1, (P.deathDuration - this.deathTimer) / 0.45);
     animatePed(this.rig, this.pose);
+  }
+
+  /** On a horse or donkey the player stays visible, sitting astride; in a cart or car they are hidden. */
+  private syncRider(vehicle: unknown): void {
+    const v = vehicle as RideableLike;
+    const dims = v.archetype?.dims;
+    const q = v.quaternion;
+    const riding = (v.archetypeId === 'horse' || v.archetypeId === 'donkey') && !!dims && !!q;
+    this.object3d.visible = riding;
+    if (!riding || !dims || !q) return;
+    const seat = RIDER_SEAT[v.archetypeId as 'horse' | 'donkey'];
+    this.pose.speed01 = 0;
+    this.pose.aiming = false;
+    this.pose.fallen = 0;
+    // animatePed writes rig.root's y and tilt, so it runs before the seat placement.
+    animatePed(this.rig, this.pose);
+    // Hips sit on the saddle: drop the rig so hipY lands at seat height.
+    this.riderOffset.set(0, dims.height * seat.y - PED_DIMS.hipY, dims.length * seat.z).applyQuaternion(q);
+    this.object3d.position.copy(v.position).add(this.riderOffset);
+    this.object3d.quaternion.copy(q);
+    // Astride: legs spread round the barrel and bent forward, hands out on the reins.
+    this.rig.legL.rotation.set(-0.55, 0, -0.42);
+    this.rig.legR.rotation.set(-0.55, 0, 0.42);
+    this.rig.armL.rotation.set(0.75, 0, 0.12);
+    this.rig.armR.rotation.set(0.75, 0, -0.12);
   }
 
   // --- Damage / death --------------------------------------------------------
@@ -279,17 +320,20 @@ export class Player implements Entity, IDamageable {
     this.mounted = { vehicle, seat };
     this.collider.setEnabled(false);
     this.object3d.visible = false;
+    this.syncRider(vehicle);
     this.velocity.set(0, 0, 0);
     this.aiming = false;
     this.game.events.emit('player:mounted', { vehicle, seat });
   }
 
-  dismount(position: V3): void {
+  /** Leaves the vehicle at `position`, facing `heading` when given (the way the ride was facing). */
+  dismount(position: V3, heading?: number): void {
     if (!this.mounted) return;
     this.mounted = null;
     this.collider.setEnabled(true);
     this.object3d.visible = true;
-    this.teleport(position);
+    this.object3d.quaternion.identity();
+    this.teleport(position, heading);
     this.game.events.emit('player:dismounted', { position: { x: position.x, y: position.y, z: position.z } });
   }
 

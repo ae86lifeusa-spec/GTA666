@@ -1,3 +1,5 @@
+/* `#ui > *` re-enables pointer events; the full-screen card layer must stay click-through. */
+#ui > .cards,
 .cards {
   position: absolute;
   inset: 0;

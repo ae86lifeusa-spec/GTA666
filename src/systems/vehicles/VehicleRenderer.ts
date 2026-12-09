@@ -12,8 +12,19 @@ import {
   type CarPart,
   type CarPartKind,
 } from '../../gfx/CarBuilder';
+import { AnimalInstance, createAnimal, isAnimalKind, loadAnimalModels, type AnimalKind } from '../../gfx/AnimalModels';
 import { VehicleConfig } from './config';
 import { damageTier } from './VehicleFx';
+
+/** Gait thresholds (m/s) for horse/donkey animation. */
+const AnimalConfig = {
+  idleBelow: 0.3,
+  gallopAbove: 6,
+  /** Speed at which the walk clip plays at 1x. */
+  walkSpeed: 2.5,
+  /** Speed at which the gallop clip plays at 1x. */
+  gallopSpeed: 12,
+} as const;
 
 const ZERO_MATRIX = new Matrix4().makeScale(0, 0, 0);
 const GLASS = new Color(0x1c2733);
@@ -52,8 +63,12 @@ export class VehicleRenderer {
   private readonly base = new Color();
   /** Slots whose matrices are currently non-zero (so hiding writes once). */
   private readonly shown: boolean[];
+  /** Per-slot animal model (horse/donkey) once its model has loaded. */
+  private readonly animals: (AnimalInstance | null)[];
+  private readonly animalKind: (AnimalKind | null)[];
+  private lastTime = -1;
 
-  constructor(parent: Group, readonly capacity: number) {
+  constructor(private readonly parent: Group, readonly capacity: number) {
     this.materials = createCarMaterials();
     const geometries = carPartGeometries();
     for (const kind of CAR_PART_KINDS) {
@@ -73,6 +88,9 @@ export class VehicleRenderer {
       this.meshes.set(kind, mesh);
     }
     this.shown = new Array<boolean>(capacity).fill(false);
+    this.animals = new Array<AnimalInstance | null>(capacity).fill(null);
+    this.animalKind = new Array<AnimalKind | null>(capacity).fill(null);
+    void loadAnimalModels();
     for (let i = capacity - 1; i >= 0; i--) this.freeSlots.push(i);
   }
 
@@ -87,12 +105,19 @@ export class VehicleRenderer {
   free(slot: number): void {
     if (slot < 0) return;
     this.hide(slot);
+    this.dropAnimal(slot);
     this.freeSlots.push(slot);
   }
 
   hide(slot: number): void {
+    const animal = this.animals[slot];
+    if (animal) animal.root.visible = false;
     if (!this.shown[slot]) return;
     this.shown[slot] = false;
+    this.zeroParts(slot);
+  }
+
+  private zeroParts(slot: number): void {
     for (const kind of CAR_PART_KINDS) {
       const mesh = this.meshes.get(kind) as InstancedMesh;
       const n = CAR_PART_INSTANCES[kind];
@@ -104,6 +129,8 @@ export class VehicleRenderer {
   write(v: Vehicle, night01: number, timeSec: number): void {
     const slot = v.slot;
     if (slot < 0) return;
+    if (this.writeAnimal(v, slot)) return;
+    this.dropAnimal(slot);
     this.shown[slot] = true;
     const layout = v.layout;
     const parts = layout.parts;
@@ -124,6 +151,45 @@ export class VehicleRenderer {
     }
     if (!(presentMask & 1)) (this.meshes.get('lightbar') as InstancedMesh).setMatrixAt(slot, ZERO_MATRIX);
     if (!(presentMask & 2)) (this.meshes.get('taxiSign') as InstancedMesh).setMatrixAt(slot, ZERO_MATRIX);
+  }
+
+  /** Draws a horse or donkey as an animated model. Returns false when the box fallback should draw instead. */
+  private writeAnimal(v: Vehicle, slot: number): boolean {
+    const id = v.archetype.id;
+    if (!isAnimalKind(id)) return false;
+    let animal = this.animals[slot];
+    if (!animal || this.animalKind[slot] !== id) {
+      this.dropAnimal(slot);
+      animal = createAnimal(id, v.archetype.dims.length);
+      if (!animal) return false;
+      this.animals[slot] = animal;
+      this.animalKind[slot] = id;
+      this.parent.add(animal.root);
+    }
+    if (this.shown[slot]) {
+      this.shown[slot] = false;
+      this.zeroParts(slot);
+    }
+    const root = animal.root;
+    root.visible = true;
+    root.position.copy(v.position);
+    root.quaternion.copy(v.quaternion);
+    const speed = Math.abs(v.state.forwardSpeed);
+    const a = AnimalConfig;
+    if (v.state.wrecked) animal.play('Death');
+    else if (speed < a.idleBelow) animal.play('Idle');
+    else if (speed < a.gallopAbove) animal.play('Walk', Math.max(0.5, speed / a.walkSpeed));
+    else animal.play('Gallop', Math.min(2, Math.max(0.7, speed / a.gallopSpeed)));
+    return true;
+  }
+
+  private dropAnimal(slot: number): void {
+    const animal = this.animals[slot];
+    if (!animal) return;
+    this.parent.remove(animal.root);
+    animal.mixer.stopAllAction();
+    this.animals[slot] = null;
+    this.animalKind[slot] = null;
   }
 
   private writePart(v: Vehicle, slot: number, p: CarPart, night01: number, lightsOn: boolean, braking: boolean, sirenRed: boolean, wrecked: boolean): void {
@@ -172,7 +238,12 @@ export class VehicleRenderer {
   }
 
   /** Upload the changed buffers once per frame. */
-  commit(): void {
+  commit(timeSec?: number): void {
+    if (timeSec !== undefined) {
+      const dt = this.lastTime < 0 ? 0 : Math.min(0.1, Math.max(0, timeSec - this.lastTime));
+      this.lastTime = timeSec;
+      if (dt > 0) for (const animal of this.animals) if (animal && animal.root.visible) animal.mixer.update(dt);
+    }
     for (const mesh of this.meshes.values()) {
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -186,5 +257,6 @@ export class VehicleRenderer {
     }
     for (const m of Object.values(this.materials)) m.dispose();
     this.meshes.clear();
+    for (let i = 0; i < this.animals.length; i++) this.dropAnimal(i);
   }
 }
