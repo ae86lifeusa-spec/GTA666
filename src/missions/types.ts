@@ -49,6 +49,11 @@ export interface MissionDef {
   repeatable: boolean;
   /** Mission that starts by itself right after this one passes (the prologue chain). */
   next?: string;
+  /**
+   * Street event: no contact marker. Once unlocked it starts on its own after a random
+   * delay (seconds) while the player is on foot outdoors and outside `notIn` districts.
+   */
+  encounter?: { minDelay: number; maxDelay: number; notIn?: readonly string[] };
   /** Builds the objective list for one attempt; spawns may happen inside `action(...)` objectives. */
   build(ctx: MissionContext): Objective[];
 }

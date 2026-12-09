@@ -36,7 +36,6 @@ export const p2Garden: MissionDef = {
   unlockedAfter: meta.unlockedAfter,
   reward: meta.reward,
   repeatable: meta.repeatable,
-  next: 'ot1',
   build(ctx) {
     const game = ctx.game;
     const y = game.physics.groundHeightAt(EDEN.x, EDEN.z) ?? 0;
@@ -92,6 +91,9 @@ export const p2Garden: MissionDef = {
       openGate(() => garden.gate),
       goto(outside, 3, 'Walk out through the ~y~gate~y~'),
       cutscene({ id: 'p2_done', letterbox: false, steps: [{ dialogue: dialogue('p2_done') }] }),
+      // No chain into the Moses arc: it opens with a street encounter (ot1) that fires on
+      // its own once the player walks out of the Wilderness into Egypt.
+      action((c) => c.game.ui?.notify('Walk east into ~y~Egypt~y~. Keep your eyes open on the streets.', 'info')),
     ];
     // Animals wander and the gate swings while any step runs.
     return [setup, ...steps.map((o) => withTick(o, tick))];

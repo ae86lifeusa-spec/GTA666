@@ -8,7 +8,7 @@ import { PartedSea, RED_SEA } from './redSea';
 import { cutscene } from './objectivesWorld';
 import type { MissionContext, MissionDef } from './types';
 
-const meta = STORY_BY_ID.get('ot1')!;
+const meta = STORY_BY_ID.get('ot3')!;
 
 /** Acacia grove at the Goshen fields (west of the well). */
 const WOOD_AREA = { x: -420, y: 0, z: -700 };
@@ -19,16 +19,16 @@ const WANTED_AFTER_THEFT = 3;
 const WANTED_AT_SHORE = 5;
 
 /**
- * Old Testament 1 — The Exodus (Exodus 12–14). The opening mission.
+ * Old Testament 3 — The Exodus (Exodus 12–14). The first mission with no tutorial.
  * Craft Moses' staff, strike down Pharaoh's guards at the stables, steal a horse,
  * ride for the Red Sea with chariots behind you, raise the staff and cross on dry
  * ground before the water closes on the pursuers.
  */
-export const ot1Exodus: MissionDef = {
+export const ot3Exodus: MissionDef = {
   id: meta.id,
   name: meta.name,
   contact: meta.contact,
-  position: contactMarker('ot1'),
+  position: contactMarker('ot3'),
   unlockedAfter: meta.unlockedAfter,
   reward: meta.reward,
   repeatable: meta.repeatable,
@@ -49,7 +49,7 @@ export const ot1Exodus: MissionDef = {
 
     return [
       action((c) => teleportPlayer(c, camp)),
-      cutscene(sceneOrbit('ot1_start', camp, dialogue('ot1_start'))),
+      cutscene(sceneOrbit('ot3_start', camp, dialogue('ot3_start'))),
       goto(wood, 4, 'Gather ~y~acacia wood~y~ by the fields'),
       action((c) => c.game.ui?.notify('Acacia wood collected', 'info')),
       goto(smith, 5, 'Take the wood to the ~y~smith~y~ at the well'),
@@ -72,10 +72,10 @@ export const ot1Exodus: MissionDef = {
       goto(shore, 10, 'Ride for the ~y~Red Sea~y~', { vehicle: () => ride }),
       action((c) => c.game.wanted?.setLevel(WANTED_AT_SHORE)),
       cutscene({
-        id: 'ot1_sea',
+        id: 'ot3_sea',
         steps: [
           { orbit: { center: { x: shore.x + 25, y: 4, z: shore.z }, seconds: 1.5 } },
-          { dialogue: dialogue('ot1_sea') },
+          { dialogue: dialogue('ot3_sea') },
           { run: () => sea.open() },
           { orbit: { center: { x: (RED_SEA.x0 + RED_SEA.x1) / 2, y: 6, z: RED_SEA.z }, seconds: 2.5 } },
         ],
@@ -86,7 +86,7 @@ export const ot1Exodus: MissionDef = {
         c.game.wanted?.clear('red_sea');
         c.game.ui?.notify('The waters return', 'info');
       }),
-      cutscene(sceneTalk('ot1_done', dialogue('ot1_done'))),
+      cutscene(sceneTalk('ot3_done', dialogue('ot3_done'))),
     ];
   },
 };

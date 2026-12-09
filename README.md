@@ -42,7 +42,7 @@ src/world      road graph, city generator, districts, landmarks, water, day/nigh
 src/entities   Player, Vehicle, Ped, Pickup
 src/systems    one folder per system (player, vehicles, traffic, peds, wanted, missions, ...)
 src/ui         HTML/CSS overlays
-src/missions   story missions (b1 The Burning Bush is the opening)
+src/missions   story missions (Moses arc in Bible order: ot1 the Egyptian, ot2 the Burning Bush, ot3 the Exodus)
 src/data       tunable tables (weapons, vehicles, peds, prices, landmarks, dialogue, game title)
 docs           engineering notes inherited from Leonida
 ```

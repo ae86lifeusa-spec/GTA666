@@ -5,9 +5,6 @@ import type { DialogueLine } from '../core/peers';
  * in the UI so Delilah is pink and Samson cyan. Lines without `seconds` use reading time.
  */
 export const DIALOGUE = {
-  // BIBLE VI: Mission 1 — The Burning Bush (Exodus 3). Wording follows the
-  // design doc: the bush burns and is not consumed; you are called, not
-  // chasing a score. No Bible verse is quoted on screen.
   p1_start: [
     { speaker: 'The Voice', text: 'In the beginning there was dust, and water rising from the ground.' },
     { speaker: 'The Voice', text: 'Take the clay in both hands. Let us make man in our image.' },
@@ -23,21 +20,38 @@ export const DIALOGUE = {
     { speaker: 'Adam', text: 'The world beyond the gate is wide.' },
     { speaker: 'The Voice', text: 'Go out. Generations will walk this road before your people stand at the sea.' },
   ],
-  ot1_start: [
+  // Old Testament 1 — Moses and the Egyptian (Exodus 2:11-15). Told straight, in plain words.
+  ot1_seen: [
+    { speaker: 'Moses', text: 'An Egyptian, beating one of my own people.' },
+    { speaker: 'Moses', text: 'This way... that way. No one is watching.' },
+  ],
+  ot1_next_day: [
+    { speaker: 'Moses', text: 'Two Hebrews fighting each other now. Why do you strike your own brother?' },
+    { speaker: 'Hebrew', text: 'Who made you a prince and a judge over us? Will you kill me like you killed the Egyptian?' },
+    { speaker: 'Moses', text: 'So it is known.' },
+    { speaker: 'Hebrew', text: "Pharaoh has heard. He wants you dead." },
+  ],
+  ot1_midian: [
+    { speaker: 'Moses', text: 'Midian. A well, a flock, and nobody here who knows my face.' },
+    { speaker: 'Moses', text: 'I will keep sheep in the wilderness.' },
+  ],
+  ot3_start: [
     { speaker: 'Elder', text: 'The firstborn of Egypt are dead. Pharaoh says go. By morning he will say otherwise.' },
     { speaker: 'Moses', text: 'Then we go tonight. I need a staff, and we need horses.' },
     { speaker: 'Elder', text: 'Acacia wood by the fields. The smith at the well has bronze. The horses are in Pharaoh\'s stables, behind his guards.' },
   ],
-  ot1_sea: [
+  ot3_sea: [
     { speaker: 'Moses', text: 'The sea in front. Chariots behind.' },
     { speaker: 'Moses', text: 'Stand firm. Watch.' },
   ],
-  ot1_done: [
+  ot3_done: [
     { speaker: 'Moses', text: 'The water has taken them. Not one chariot is left.' },
     { speaker: 'Elder', text: 'We are free. Where now?' },
     { speaker: 'Moses', text: 'The mountain. Something is waiting there.' },
   ],
-  b1_bush: [
+  // Old Testament 2 — The Burning Bush (Exodus 3). Wording follows the design doc:
+  // the bush burns and is not consumed; you are called, not chasing a score.
+  ot2_bush: [
     { speaker: 'Moses', text: 'The bush burns — and is not consumed.' },
     { speaker: 'The Voice', text: 'Moses. You are called, not chasing a score.' },
     { speaker: 'Moses', text: 'Then I will go.' },
