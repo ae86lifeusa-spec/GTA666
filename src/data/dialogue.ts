@@ -5,6 +5,21 @@ import type { DialogueLine } from '../core/peers';
  * in the UI so Delilah is pink and Samson cyan. Lines without `seconds` use reading time.
  */
 export const DIALOGUE = {
+  p1_start: [
+    { speaker: 'The Voice', text: 'In the beginning there was dust, and water rising from the ground.' },
+    { speaker: 'The Voice', text: 'Take the clay in both hands. Let us make man in our image.' },
+  ],
+  p1_breath: [
+    { speaker: 'The Voice', text: 'Now, the breath of life.' },
+    { speaker: 'Adam', text: '...I am.' },
+  ],
+  p2_start: [
+    { speaker: 'The Voice', text: 'A garden in Eden, eastward. Fill it as you will, Adam.' },
+  ],
+  p2_done: [
+    { speaker: 'Adam', text: 'The world beyond the gate is wide.' },
+    { speaker: 'The Voice', text: 'Go out. Generations will walk this road before your people stand at the sea.' },
+  ],
   // Old Testament 1 — Moses and the Egyptian (Exodus 2:11-15). Told straight, in plain words.
   ot1_seen: [
     { speaker: 'Moses', text: 'An Egyptian, beating one of my own people.' },

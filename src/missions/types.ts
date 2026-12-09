@@ -47,6 +47,8 @@ export interface MissionDef {
   unlockedAfter?: string;
   reward: number;
   repeatable: boolean;
+  /** Mission that starts by itself right after this one passes (the prologue chain). */
+  next?: string;
   /**
    * Street event: no contact marker. Once unlocked it starts on its own after a random
    * delay (seconds) while the player is on foot outdoors and outside `notIn` districts.
