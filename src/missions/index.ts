@@ -1,4 +1,6 @@
-import { b1BurningBush } from './b1_burningBush';
+import { ot1Egyptian } from './ot1_egyptian';
+import { ot2BurningBush } from './ot2_burningBush';
+import { ot3Exodus } from './ot3_exodus';
 import { jobChopShop, jobRobbery } from './jobs';
 import { m1 } from './m1_release';
 import { m2 } from './m2_gasMoney';
@@ -11,6 +13,6 @@ import { m8 } from './m8_theScore';
 import type { MissionDef } from './types';
 
 /** Story order, then the repeatable jobs unlocked by the finale. */
-export const MISSIONS: readonly MissionDef[] = [b1BurningBush, m1, m2, m3, m4, m5, m6, m7, m8, jobChopShop, jobRobbery];
+export const MISSIONS: readonly MissionDef[] = [ot1Egyptian, ot2BurningBush, ot3Exodus, m1, m2, m3, m4, m5, m6, m7, m8, jobChopShop, jobRobbery];
 
 export const MISSION_BY_ID: ReadonlyMap<string, MissionDef> = new Map(MISSIONS.map((m) => [m.id, m]));

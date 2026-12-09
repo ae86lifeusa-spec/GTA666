@@ -7,10 +7,10 @@ import { action, custom, teleportPlayer } from './objectives';
 import { cutscene } from './objectivesWorld';
 import type { MissionDef } from './types';
 
-const meta = STORY_BY_ID.get('b1')!;
+const meta = STORY_BY_ID.get('ot2')!;
 
 /**
- * BIBLE VI — 1 — The Burning Bush (Exodus 3): the tutorial template.
+ * Old Testament 2 — The Burning Bush (Exodus 3): the tutorial template.
  * Moses walks to the bush on the Wilderness edge; the bush burns but is not
  * consumed. Teaches movement, camera, sprint and jump. No fail state.
  *
@@ -18,11 +18,11 @@ const meta = STORY_BY_ID.get('b1')!;
  * every 0.25 s while the player walks in, and re-ignited by cutscene hooks so
  * it is still burning through the orbit and the dialogue.
  */
-export const b1BurningBush: MissionDef = {
+export const ot2BurningBush: MissionDef = {
   id: meta.id,
   name: meta.name,
   contact: meta.contact,
-  position: contactMarker('b1'),
+  position: contactMarker('ot2'),
   unlockedAfter: meta.unlockedAfter,
   reward: meta.reward,
   repeatable: meta.repeatable,
@@ -34,12 +34,12 @@ export const b1BurningBush: MissionDef = {
       game.particles?.emit('fire', { x: bush.x, y: bush.y + 1.4, z: bush.z }, { scale: 1.4 });
     };
     const scene: CutsceneDef = {
-      id: 'b1_bush',
+      id: 'ot2_bush',
       steps: [
         { run: (game) => burn(game) },
         { orbit: { center: { x: bush.x, y: bush.y + 1.2, z: bush.z }, seconds: 2 } },
         { run: (game) => burn(game) },
-        { dialogue: dialogue('b1_bush') },
+        { dialogue: dialogue('ot2_bush') },
         { run: (game) => burn(game) },
       ],
     };
@@ -65,7 +65,7 @@ export const b1BurningBush: MissionDef = {
           return Math.hypot(dx, dz) <= 5 ? 'done' : 'running';
         },
         skip(c) {
-          teleportPlayer(c, { x: bush.x, y: bush.y, z: bush.z - 6 });
+          teleportPlayer(c, { x: bush.x, y: bush.y, z: bush.z - 3 });
         },
       }),
       cutscene(scene),
