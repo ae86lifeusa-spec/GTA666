@@ -5,7 +5,7 @@ import './touch-controls.css';
 /**
  * On-screen controls for phones and tablets, mirroring the controller layout:
  * left thumb = virtual stick, right half drag = camera, buttons = the PlayStation
- * face buttons. Shown only on touch devices. Everything feeds `input.touch` and
+ * face buttons, and a quick tap on a person attacks them. Shown only on touch devices. Everything feeds `input.touch` and
  * the look delta, so gameplay reads it exactly like keys and the gamepad.
  */
 
@@ -15,6 +15,9 @@ const LOOK_SCALE = 2.2;
 const STICK_RADIUS = 56;
 const HOLD_MS = 350;
 const DOUBLE_TAP_MS = 300;
+/** A touch shorter and stiller than this is a tap (attack the person under the finger). */
+const TAP_MS = 250;
+const TAP_MOVE_PX = 12;
 
 interface ButtonDef {
   id: string;
@@ -26,7 +29,7 @@ interface ButtonDef {
 
 const BUTTONS: ButtonDef[] = [
   { id: 'cross', label: '✕', codes: ['KeyE', 'KeyF', 'Enter'], className: 'touch-btn touch-cross' },
-  { id: 'square', label: '□', codes: ['Mouse0'], className: 'touch-btn touch-square' },
+  { id: 'square', label: '□', codes: ['KeyH'], className: 'touch-btn touch-square' },
   { id: 'triangle', label: '△', codes: ['Mouse0'], className: 'touch-btn touch-triangle' },
   { id: 'jump', label: 'JUMP', codes: ['Space'], className: 'touch-btn touch-jump' },
   { id: 'aim', label: 'AIM', codes: ['Mouse2'], className: 'touch-btn touch-aim' },
@@ -48,6 +51,8 @@ export class TouchControls {
   private stickOrigin = { x: 0, y: 0 };
   private lookId: number | null = null;
   private lookLast = { x: 0, y: 0 };
+  /** Where and when each stick/look touch started, for tap detection. */
+  private readonly touchStart = new Map<number, { x: number; y: number; t: number; moved: boolean }>();
   /** Codes held per button so two buttons sharing a code release correctly. */
   private readonly held = new Map<string, string[]>();
   private weaponHoldTimer: number | null = null;
@@ -97,6 +102,7 @@ export class TouchControls {
     const root = this.el;
     root.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
+      this.touchStart.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), moved: false });
       const leftHalf = e.clientX < window.innerWidth / 2;
       if (leftHalf && this.stickId === null) {
         this.stickId = e.pointerId;
@@ -110,6 +116,9 @@ export class TouchControls {
       }
     });
     root.addEventListener('pointermove', (e) => {
+      const start = this.touchStart.get(e.pointerId);
+      if (start && !start.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_MOVE_PX) start.moved = true;
+      if (start && !start.moved) return; // still a possible tap: no stick or camera motion yet
       if (e.pointerId === this.stickId) {
         let dx = e.clientX - this.stickOrigin.x;
         let dy = e.clientY - this.stickOrigin.y;
@@ -131,6 +140,11 @@ export class TouchControls {
       }
     });
     const end = (e: PointerEvent): void => {
+      const start = this.touchStart.get(e.pointerId);
+      this.touchStart.delete(e.pointerId);
+      if (e.type === 'pointerup' && start && !start.moved && performance.now() - start.t <= TAP_MS) {
+        this.input.queueTap(e.clientX, e.clientY);
+      }
       if (e.pointerId === this.stickId) {
         this.stickId = null;
         this.stickKnob.style.transform = '';

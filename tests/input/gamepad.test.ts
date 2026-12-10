@@ -18,14 +18,16 @@ afterEach(() => {
 });
 
 describe('PlayStation gamepad layout', () => {
-  it('maps face buttons on foot: X interact, Square punch, Triangle kick', () => {
+  it('maps face buttons on foot: X interact, Square punch (G), Triangle kick (left mouse)', () => {
     const r = new GamepadReader();
     fakePad([PadButton.cross]);
     expect(r.read(0, 0.016, false, frame()).codes).toEqual(new Set(['KeyE', 'KeyF', 'Enter']));
     fakePad([PadButton.square]);
-    expect(r.read(16, 0.016, false, frame()).codes.has('Mouse0')).toBe(true);
+    const square = r.read(16, 0.016, false, frame()).codes;
+    expect(square.has('KeyH') && !square.has('Mouse0')).toBe(true);
     fakePad([PadButton.triangle]);
-    expect(r.read(32, 0.016, false, frame()).codes.has('Mouse0')).toBe(true);
+    const triangle = r.read(32, 0.016, false, frame()).codes;
+    expect(triangle.has('Mouse0') && !triangle.has('KeyH')).toBe(true);
   });
 
   it('uses R2/L2 as attack/aim on foot and throttle/brake when riding', () => {

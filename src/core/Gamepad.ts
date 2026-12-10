@@ -6,10 +6,10 @@
  *
  * Layout (see CONTROLS.md):
  *   Cross (X)  interact / pick up / open / select / enter-exit ride   -> KeyE + KeyF
- *   Square     punch                                                  -> Mouse0 (on foot)
- *   Triangle   kick                                                   -> Mouse0 (on foot, until kicks exist)
+ *   Square     punch                                                  -> KeyH (on foot, same as H on PC)
+ *   Triangle   kick / fire                                            -> Mouse0 (on foot, same as left mouse / U on PC)
  *   Circle     hold = holster (fists), double-tap = inventory (weapon wheel toggle)
- *   R2 / L2    attack / aim on foot; throttle / brake when riding
+ *   R2 / L2    attack (= Triangle) / aim on foot; throttle / brake when riding
  *   R1 jump (handbrake when riding), L1 hold weapon wheel, L3 sprint, R3 hero power,
  *   D-pad left/right switch hero, D-pad up scroll (phone), touchpad map, Options pause.
  */
@@ -119,7 +119,8 @@ export class GamepadReader {
       if (out.l2 > PadConfig.triggerThreshold) c.add('KeyS');
       if (b(PadButton.r1) || b(PadButton.square)) c.add('Space');
     } else {
-      if (b(PadButton.square) || b(PadButton.triangle) || out.r2 > PadConfig.triggerThreshold) c.add('Mouse0');
+      if (b(PadButton.square)) c.add('KeyH');
+      if (b(PadButton.triangle) || out.r2 > PadConfig.triggerThreshold) c.add('Mouse0');
       if (out.l2 > PadConfig.triggerThreshold) c.add('Mouse2');
       if (b(PadButton.r1)) c.add('Space');
       if (b(PadButton.l3)) c.add('ShiftLeft');

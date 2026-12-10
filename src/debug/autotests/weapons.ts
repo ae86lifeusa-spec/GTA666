@@ -1,3 +1,4 @@
+import { Vector3 } from 'three';
 import type { Entity, V3 } from '../../core/entities';
 import type { Game } from '../../core/Game';
 import { WEAPONS } from '../../data/weapons';
@@ -210,12 +211,48 @@ export default async function weapons(game: Game): Promise<void> {
       if (e.hit === g) combos = Math.max(combos, e.combo);
     });
     for (let i = 0; i < 3; i++) {
-      await pressFire();
+      input.press('KeyH', 60); // Square / H = punch
+      await waitFrames(game, 4);
       await wait(380);
     }
     off();
     assert(g.health === 55, `dummy health after 3 punches ${g.health} (expected 55)`);
     assert(combos === 3, `combo reached ${combos}`);
+  });
+
+  await suite.check('left-mouse-kicks-with-fists', async () => {
+    const g = ws.dummies[ws.dummies.length - 1];
+    const before = g.health;
+    let move = '';
+    const off = events.on('weapon:meleeSwung', (e) => {
+      if (e.hit === g) move = e.move;
+    });
+    await wait(700); // let the punch combo recover
+    await pressFire(); // Triangle / left mouse
+    await wait(100);
+    off();
+    assert(move === 'kick', `left mouse did "${move || 'nothing'}" (expected kick)`);
+    assert(before - g.health === 25, `kick dealt ${before - g.health} (expected 25)`);
+  });
+
+  await suite.check('tap-on-person-attacks', async () => {
+    await wait(700);
+    // Far dummy: tapping it walks the player up and kicks it.
+    const far = ws.spawnDummy(base.x + 2.5, base.z - 4);
+    await waitFrames(game, 3);
+    const v = new Vector3(far.position.x, far.position.y + 1, far.position.z).project(game.camera.three);
+    const rect = game.renderer.domElement.getBoundingClientRect();
+    input.queueTap(rect.left + ((v.x + 1) / 2) * rect.width, rect.top + ((1 - v.y) / 2) * rect.height);
+    await waitFor(() => far.health < 100, 15000, 'tapped dummy to be hit');
+    assert(far.health === 75, `tap kick left the dummy at ${far.health} (expected 75)`);
+    // Tapping empty sky does nothing.
+    const healthBefore = far.health;
+    input.queueTap(rect.left + rect.width / 2, rect.top + 5);
+    await wait(600);
+    assert(far.health === healthBefore, 'tap on empty sky hit something');
+    player.teleport({ x: base.x, y: 0, z: base.z }, Math.PI);
+    game.camera.setOrbit(0, 0.05);
+    await waitFrames(game, 5);
   });
 
   await suite.check('npc-fire-hits-player', async () => {

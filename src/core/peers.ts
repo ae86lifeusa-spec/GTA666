@@ -105,6 +105,8 @@ export interface IWeaponsPeer {
   npcFire(shooter: Entity, weaponId: WeaponId, origin: V3, direction: V3, accuracy: number): void;
   /** Total inventory for save/stats: weapon id -> reserve ammo. */
   inventory(): Partial<Record<WeaponId, number>>;
+  /** Touch tap-to-attack with fists: where the player should walk to reach the tapped person. */
+  readonly tapApproach?: V3 | null;
 }
 
 export interface IDamagePeer {

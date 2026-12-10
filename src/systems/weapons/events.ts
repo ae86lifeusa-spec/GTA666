@@ -6,7 +6,7 @@ declare module '../../core/Events' {
     /** Weapon wheel opened/closed; the crosshair hides while it is open. */
     'weapon:wheelToggled': { open: boolean };
     /** A melee swing resolved (hit may be null); combo is 1..3. */
-    'weapon:meleeSwung': { combo: number; hit: Entity | null };
+    'weapon:meleeSwung': { combo: number; hit: Entity | null; move: 'punch' | 'kick' };
   }
 }
 

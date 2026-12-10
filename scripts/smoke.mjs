@@ -52,7 +52,7 @@ async function launchBrowser(extraArgs) {
     ...extraArgs,
   ];
   // `channel: 'chromium'` selects the new headless mode (full Chromium) instead of headless-shell.
-  return chromium.launch({ headless: true, channel: 'chromium', args });
+  return chromium.launch({ headless: true, channel: 'chromium', args, ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
 }
 
 async function webglAvailable(browser) {
