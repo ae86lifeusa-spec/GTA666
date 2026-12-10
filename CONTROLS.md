@@ -13,7 +13,7 @@ Plug in or pair a controller and press any button. Xbox pads use the same positi
 | Triangle | Kick | — |
 | Circle (hold) | Holster weapon | — |
 | Circle (double-tap) | Inventory (tap again to close) | — |
-| R2 / L2 | Attack / aim | Speed up / brake and reverse |
+| R2 / L2 | Attack (same as Triangle) / aim | Speed up / brake and reverse |
 | R1 | Jump | Handbrake |
 | L1 (hold) | Weapon wheel | Weapon wheel |
 | R3 (click) | Hero power | Hero power |
@@ -22,7 +22,7 @@ Plug in or pair a controller and press any button. Xbox pads use the same positi
 | Touchpad | Map | Map |
 | Options | Pause | Pause |
 
-Kicks currently strike like punches; a separate kick move comes with the melee update.
+Kick is slower than a punch but hits harder (25 vs 15) and always knocks the target down. With a weapon in hand, Triangle fires it; Square still punches.
 
 ## Keyboard and mouse
 
@@ -38,7 +38,8 @@ Click the game canvas once to lock the mouse. Press `Esc` to release it / open t
 | `Alt` | Walk |
 | `Space` | Jump |
 | Right mouse | Aim (over-the-shoulder) |
-| Left mouse | Fire / punch |
+| `U` or left mouse | Triangle: kick (fists) / fire weapon |
+| `H` | Square: punch (3-hit combo) |
 | `R` | Reload |
 | `Tab` (hold) | Weapon wheel (slow-mo) |
 | `1`–`6` | Quick-select weapon |
@@ -62,8 +63,12 @@ Click the game canvas once to lock the mouse. Press `Esc` to release it / open t
 | `F` | Exit vehicle |
 | `H` | Horn |
 | `L` | Headlights |
-| Left mouse | Fire out of the window (pistol / SMG) |
+| `U` or left mouse | Fire out of the window (pistol / SMG) |
 | Mouse | Look around (auto-centers when idle) |
+
+## Phones and tablets
+
+The on-screen pad mirrors the controller (Square punch, Triangle kick). You can also **tap a person on screen to attack them**: with fists you walk up and kick them; with a weapon you turn and fire at them. A tap is a quick touch without dragging, so the stick and camera still work as before.
 
 ## Robbing
 

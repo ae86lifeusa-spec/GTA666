@@ -10,7 +10,8 @@ export const CONTROLS_ON_FOOT: readonly ControlRow[] = [
   { keys: ['Shift'], action: 'Sprint' },
   { keys: ['Space'], action: 'Jump' },
   { keys: ['RMB'], action: 'Aim' },
-  { keys: ['LMB'], action: 'Fire / punch' },
+  { keys: ['U', 'LMB'], action: 'Kick / fire (\u25B3)' },
+  { keys: ['H'], action: 'Punch (\u25A1)' },
   { keys: ['R'], action: 'Reload' },
   { keys: ['Tab'], action: 'Weapon wheel (hold)' },
   { keys: ['1', '\u2026', '7'], action: 'Quick weapon' },
@@ -34,6 +35,6 @@ export const CONTROLS_VEHICLE: readonly ControlRow[] = [
   { keys: ['H'], action: 'Horn' },
   { keys: ['L'], action: 'Lights' },
   { keys: ['C'], action: 'Camera' },
-  { keys: ['LMB'], action: 'Fire out the window' },
+  { keys: ['U', 'LMB'], action: 'Fire out the window' },
   { keys: ['Mouse'], action: 'Look around (auto-centers)' },
 ];

@@ -140,6 +140,19 @@ export class PlayerSystem implements GameSystem {
     mi.x = blocked ? 0 : this.axis.x;
     mi.y = blocked ? 0 : this.axis.y;
     mi.cameraYaw = cam ? cam.yaw : this.entity.heading + Math.PI;
+    // Touch tap-to-attack: with no stick input, walk toward the tapped person.
+    const approach = this.game.weapons?.tapApproach;
+    if (approach && !blocked && mi.x === 0 && mi.y === 0 && !this.entity.mounted) {
+      const p = this.entity.position;
+      const dx = approach.x - p.x;
+      const dz = approach.z - p.z;
+      const len = Math.hypot(dx, dz) || 1;
+      const sinY = Math.sin(mi.cameraYaw);
+      const cosY = Math.cos(mi.cameraYaw);
+      // Inverse of the camera-relative mapping in Player.fixedUpdate (forward = (-sin, -cos), right = (cos, -sin)).
+      mi.x = (dx * cosY - dz * sinY) / len;
+      mi.y = (-dx * sinY - dz * cosY) / len;
+    }
     mi.sprint = !blocked && (input.isDown('ShiftLeft') || input.isDown('ShiftRight'));
     mi.walk = !blocked && input.isDown('AltLeft');
     mi.jump = !blocked && input.isDown('Space');

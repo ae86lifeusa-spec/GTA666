@@ -43,6 +43,28 @@ export const WeaponsConfig = {
     facingDot: 0.5,
   },
 
+  /** Triangle / U / left mouse with fists: one slower, harder strike that always knocks down. */
+  kick: {
+    damage: 25,
+    reach: 1.8,
+    /** Seconds before the next punch or kick. */
+    recovery: 0.6,
+    knockdownForward: 220,
+    knockdownUp: 70,
+  },
+
+  /** Tablet/phone: tap a person on screen to attack them. */
+  tap: {
+    /** Peds within this many meters of the player can be tapped. */
+    range: 30,
+    /** Extra screen pixels around a person's outline that still count as a hit. */
+    slopPx: 28,
+    /** With fists, the player walks up to a tapped target for at most this long. */
+    approachSeconds: 4,
+    /** Give up the walk-up when the target gets farther than this. */
+    approachMaxDist: 25,
+  },
+
   npc: {
     /** Spread multiplier at accuracy 0: spread × (1 + spreadPenalty × (1 − accuracy)). */
     spreadPenalty: 3,

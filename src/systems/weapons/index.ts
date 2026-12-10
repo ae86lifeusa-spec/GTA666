@@ -1,4 +1,5 @@
 import { MathUtils, Vector3 } from 'three';
+import { TapTargeter } from './Tap';
 import { Config } from '../../core/Config';
 import type { Entity, V3 } from '../../core/entities';
 import type { Game } from '../../core/Game';
@@ -36,6 +37,15 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
   private fireHeldPrev = false;
   /** Fire edge captured in `update` so a press is never lost when a frame has no fixed step. */
   private fireLatch = false;
+  private punchHeldPrev = false;
+  private punchLatch = false;
+  /** Touch: the person the player tapped; struck (or shot) as soon as it is in reach. */
+  private tapTarget: Entity | null = null;
+  private tapTimer = 0;
+  private readonly tapper: TapTargeter;
+  /** World point the next shot is aimed at (tap on a person with a gun in hand). */
+  private aimOverride: Vector3 | null = null;
+  private readonly aimPoint = new Vector3();
   private emptyClicked = false;
   private fireCooldown = 0;
   private reloadTimer = 0;
@@ -53,6 +63,7 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
     this.hitscan = new Hitscan(game);
     this.aim = new AimTracker(game);
     this.melee = new Melee(game, this.hitscan);
+    this.tapper = new TapTargeter(game);
     this.fireParams = {
       def: WEAPONS.fists,
       muzzle: this.muzzle,
@@ -170,9 +181,23 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
       if (fire && !this.fireHeldPrev) this.fireLatch = true;
       if (!fire) this.emptyClicked = false;
       this.fireHeldPrev = fire;
+      const punch = input.punch;
+      if (punch && !this.punchHeldPrev) this.punchLatch = true;
+      this.punchHeldPrev = punch;
+      const tap = input.takeTap();
+      if (tap && !mounted) {
+        const target = this.tapper.pick(tap.x, tap.y, this.dummies);
+        if (target) {
+          this.tapTarget = target;
+          this.tapTimer = C.tap.approachSeconds;
+        }
+      }
     } else {
       this.fireHeldPrev = input.fire;
       this.fireLatch = false;
+      this.punchHeldPrev = input.punch;
+      this.punchLatch = false;
+      input.takeTap();
     }
 
     this.aiming = usable && !wheelOpen && !mounted && input.aim;
@@ -209,9 +234,16 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
     }
     if (!this.canUse() || this.wheel?.isOpen) {
       this.fireLatch = false;
+      this.punchLatch = false;
+      this.tapTarget = null;
       return;
     }
     const def = WEAPONS[this.ammo.current];
+    const onFoot = !this.game.player.isMounted;
+    if (this.punchLatch) {
+      if (!onFoot || this.melee.punch()) this.punchLatch = false;
+    }
+    if (this.tapTarget) this.updateTapAttack(dt, def.id === 'fists');
     const held = this.game.input.fire;
     const wantsShot = this.fireLatch || (def.automatic && held);
     if (!wantsShot) return;
@@ -220,13 +252,47 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
       return;
     }
     if (def.id === 'fists') {
-      if (!this.game.player.isMounted && this.melee.punch()) this.fireLatch = false;
+      if (onFoot && this.melee.kick()) this.fireLatch = false;
       return;
     }
     // A press during the cooldown/reload stays queued so fast clicks fire as soon as allowed.
     if (this.fireCooldown > 0 || this.reloadTimer > 0) return;
     this.fireLatch = false;
     this.fireOnce();
+  }
+
+  // --- Tap to attack (touch) ----------------------------------------------------------
+
+  /** World point the player walks toward to reach a tapped target with fists, or null. */
+  get tapApproach(): V3 | null {
+    return this.tapTarget && this.ammo.current === 'fists' ? this.tapTarget.position : null;
+  }
+
+  private updateTapAttack(dt: number, fists: boolean): void {
+    const target = this.tapTarget!;
+    const player = this.game.player;
+    const alive = (target as { isAlive?: boolean }).isAlive !== false && (target as { health?: number }).health !== 0;
+    const dx = target.position.x - player.position.x;
+    const dz = target.position.z - player.position.z;
+    const dist = Math.hypot(dx, dz);
+    this.tapTimer -= dt;
+    if (!alive || this.tapTimer <= 0 || dist > C.tap.approachMaxDist || player.isMounted) {
+      this.tapTarget = null;
+      return;
+    }
+    if (fists) {
+      if (dist > C.kick.reach + 0.3) return; // still walking up (player system steers toward tapApproach)
+      player.entity.heading = Math.atan2(dx, dz);
+      if (this.melee.kick(target)) this.tapTarget = null;
+      return;
+    }
+    if (this.fireCooldown > 0 || this.reloadTimer > 0) return;
+    player.entity.heading = Math.atan2(dx, dz);
+    this.aimPoint.set(target.position.x, target.position.y + C.aimAssistChestHeight, target.position.z);
+    this.aimOverride = this.aimPoint;
+    this.fireOnce();
+    this.aimOverride = null;
+    this.tapTarget = null;
   }
 
   // --- Firing -------------------------------------------------------------------------
@@ -254,7 +320,7 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
     p.exclude = this.excludeEntity();
     p.shooter = 'player';
     p.damageMultiplier = player.entity.stats.damageMultiplier;
-    p.exactFirst = C.exactScriptedAim && game.input.mouseWorld !== null;
+    p.exactFirst = this.aimOverride !== null || (C.exactScriptedAim && game.input.mouseWorld !== null);
     this.hitscan.fire(p);
 
     slot.mag--;
@@ -321,7 +387,7 @@ export class WeaponSystem implements GameSystem, IWeaponsPeer {
   private computeAimRay(): void {
     const cam = this.game.camera.three;
     this.origin.copy(cam.position);
-    const mw = this.game.input.mouseWorld;
+    const mw = this.aimOverride ?? this.game.input.mouseWorld;
     if (mw) this.direction.set(mw.x - cam.position.x, mw.y - cam.position.y, mw.z - cam.position.z).normalize();
     else cam.getWorldDirection(this.direction);
   }

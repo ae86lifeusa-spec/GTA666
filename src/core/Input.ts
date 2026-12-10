@@ -6,6 +6,9 @@ import { GamepadReader, type PadFrame } from './Gamepad';
  * Scripted presses and real keys are merged: `isDown(code)` is true if either holds it.
  *
  * Mouse buttons map to codes 'Mouse0' (LMB), 'Mouse1' (MMB), 'Mouse2' (RMB).
+ *
+ * Attack buttons follow the PlayStation layout: Triangle = left mouse or U ('Mouse0' / 'KeyU', fire / kick),
+ * Square = H ('KeyH', punch). Touch screens also attack by tapping a person (`queueTap`).
  */
 export class Input {
   private readonly down = new Set<string>();
@@ -134,8 +137,28 @@ export class Input {
     return this.scriptedAim || this.isDown('Mouse2');
   }
 
+  /** Triangle on the pad, left mouse or U on PC: fire the weapon, or kick with fists. */
   get fire(): boolean {
-    return this.scriptedFire || this.isDown('Mouse0');
+    return this.scriptedFire || this.isDown('Mouse0') || this.isDown('KeyU');
+  }
+
+  /** Square on the pad, H on the keyboard: punch (works with any weapon in hand). */
+  get punch(): boolean {
+    return this.isDown('KeyH');
+  }
+
+  private tap: { x: number; y: number } | null = null;
+
+  /** Touch screens: a quick tap at client coordinates, read once by the weapon system. */
+  queueTap(x: number, y: number): void {
+    if (this.enabled) this.tap = { x, y };
+  }
+
+  /** Returns and clears the pending tap. */
+  takeTap(): { x: number; y: number } | null {
+    const t = this.tap;
+    this.tap = null;
+    return t;
   }
 
   /** True while a gamepad is connected. */
